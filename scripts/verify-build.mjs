@@ -14,7 +14,7 @@ import { tools } from './tools.mjs'
 import { calculateValueDutyScenario, valueDutyWorkpapers } from './value-duty-workpapers.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const contract = JSON.parse(await readFile(join(root, 'contracts/public-claims.v2.0.0.json'), 'utf8'))
+const contract = JSON.parse(await readFile(join(root, 'contracts/public-claims.v3.0.0.json'), 'utf8'))
 const publicEori = resolvePublicEoriReleaseConfig()
 
 if (contract.manifest_version !== site.claimsVersion) {
