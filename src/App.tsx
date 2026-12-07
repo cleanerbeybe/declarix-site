@@ -389,12 +389,58 @@ function HeroMedia() {
   )
 }
 
+function ExceptionsPanel() {
+  return (
+    <aside className="exc-panel" aria-label="Sample job: exceptions first">
+      <p className="exc-head">
+        <span>SAMPLE JOB · 3 DOCUMENTS · 1 EXCEPTION</span>
+        <em>Sample</em>
+      </p>
+      <div className="exc-field">
+        <span className="exc-label">GROSS MASS</span>
+        <div className="exc-compare">
+          <div className="exc-cell is-ok">
+            <small>D1 Commercial invoice</small>
+            <strong>8,412 kg</strong>
+            <i className="chip chip-ok">✓</i>
+          </div>
+          <div className="exc-cell is-ok">
+            <small>D3 Packing list</small>
+            <strong>8,412 kg</strong>
+            <i className="chip chip-ok">✓</i>
+          </div>
+          <div className="exc-cell is-warn">
+            <small>D4 Bill of lading</small>
+            <strong>8,421 kg</strong>
+            <i className="chip chip-warn">⚠</i>
+          </div>
+        </div>
+        <span className="chip chip-conflict">CONFLICT — CLERK DECIDES</span>
+      </div>
+      <div className="exc-crop" aria-hidden="true">
+        <i className="bar w70" />
+        <i className="bar w50" />
+        <b className="exc-hit">GROSS WT 8,421 KG</b>
+        <i className="bar w60" />
+        <i className="bar w40" />
+      </div>
+      <p className="exc-caption">D4 · P.1 · L.13</p>
+      <p className="exc-foot">41 fields agreed and traced · 1 exception for your clerk</p>
+    </aside>
+  )
+}
+
 function Hero({ source }: { source: string }) {
   return (
     <section className="hero-section" id="top" aria-labelledby="hero-title">
       <HeroMedia />
       <div className="hero-copy">
-        <p className="kicker reveal">FOR CUSTOMS BROKERS & FREIGHT FORWARDERS WHO CLEAR THEIR OWN ENTRIES</p>
+        <p className="kicker reveal">
+          FOR CUSTOMS BROKERS & FREIGHT FORWARDERS WHO CLEAR THEIR OWN ENTRIES
+          <span className="kicker-line2">
+            EXCEPTIONS FIRST: DECLARIX CLEARS WHAT AGREES AND SHOWS YOUR CLERK WHAT DOES NOT.
+          </span>
+        </p>
         <h1 className="hero-title" id="hero-title">
           <span className="hero-line">
             <span>
@@ -419,6 +465,7 @@ function Hero({ source }: { source: string }) {
           </Button>
         </div>
       </div>
+      <ExceptionsPanel />
       <div className="hero-pile" aria-hidden="true">
         {documents.slice(0, 5).map((doc, index) => (
           <div className={`peek-doc peek-${index + 1}`} data-doc-id={`d${index + 1}`} key={doc.tag}>
@@ -915,6 +962,122 @@ function DeskMathSection({ source }: { source: string }) {
           </Button>
           <p className="mono-note">BRING A REAL WEEK'S VOLUME. LEAVE WITH THE ROI, INTEGRATION ROUTE AND BEST FIRST WORKFLOW.</p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function WorkedMarginSection({ source }: { source: string }) {
+  return (
+    <section className="box" id="worked-margin" aria-labelledby="worked-margin-title">
+      <div className="box-inner">
+        <div className="section-title reveal">
+          <span data-box-tag="BOX 3B">BOX 3B</span>
+          <h2 id="worked-margin-title">Worked margin: one broker desk</h2>
+        </div>
+        <table className="margin-table">
+          <caption className="sr-only">Worked margin for one broker desk</caption>
+          <tbody>
+            <tr><th scope="row">Declarations per week</th><td>480</td></tr>
+            <tr><th scope="row">Cost per declaration today</th><td>£7.95</td></tr>
+            <tr><th scope="row">Cost per declaration with Declarix</th><td>£2.45</td></tr>
+            <tr><th scope="row">Saved per declaration</th><td>£5.50</td></tr>
+            <tr className="total-row"><th scope="row">£5.50 × 480 × 52 weeks</th><td>£137,280 / year</td></tr>
+          </tbody>
+        </table>
+        <div className="desk-cta">
+          <Button href="#book" onClick={() => track('cta_book_click', { source })}>
+            Put your own numbers in
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function FoundingPilotSection() {
+  return (
+    <section
+      className="box pending-owner"
+      id="founding-pilot"
+      aria-labelledby="founding-pilot-title"
+      data-pending-approval="PE-198"
+    >
+      <span className="pending-tag">PENDING OWNER WORDS</span>
+      <div className="box-inner">
+        <div className="section-title reveal">
+          <span data-box-tag="BOX 8B">BOX 8B</span>
+          <h2 id="founding-pilot-title">Founding 3 UK Desks Pilot</h2>
+        </div>
+        <p className="guarantee">
+          <strong>Binary Guarantee:</strong> a 40%+ cut in clerk time with every field traced to
+          its source, or you pay £0.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+function TwoTierCtaSection({ source }: { source: string }) {
+  return (
+    <section className="box" id="two-tier-cta" aria-labelledby="two-tier-title">
+      <div className="box-inner">
+        <h2 className="sr-only" id="two-tier-title">Two ways to start</h2>
+        <div className="start-cards">
+          <article className="start-card primary-card">
+            <span>TIER 1</span>
+            <p><strong>Book the 20-minute numbers call</strong></p>
+            <Button href="#book" onClick={() => track('cta_book_click', { source })}>
+              Book the 20-minute numbers call
+            </Button>
+          </article>
+          <article className="start-card pending-owner" data-pending-approval="PE-198">
+            <span className="pending-tag">PENDING OWNER WORDS</span>
+            <span>TIER 2</span>
+            <p><strong>Send one redacted ugly pack. Results in 48 hours.</strong></p>
+            <Button
+              href={appPath('/tools/customs-document-pack-check/')}
+              tone="secondary"
+              onClick={() => track('cta_pack_check_click', { source })}
+            >
+              Send one redacted ugly pack
+            </Button>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CreditPricingSection() {
+  const tiers = [
+    { name: 'Desk', price: '£295' },
+    { name: 'Team', price: '£1,450' },
+    { name: 'Scale', price: '£2,750' },
+  ]
+  return (
+    <section
+      className="box pending-owner"
+      id="credit-pricing"
+      aria-labelledby="credit-pricing-title"
+      data-pending-approval="PE-198"
+    >
+      <span className="pending-tag">PENDING OWNER WORDS</span>
+      <div className="box-inner">
+        <div className="section-title reveal">
+          <span data-box-tag="BOX 8C">BOX 8C</span>
+          <h2 id="credit-pricing-title">Credit pricing</h2>
+        </div>
+        <div className="credit-cards">
+          {tiers.map((t) => (
+            <article className="start-card" key={t.name}>
+              <span>{t.name.toUpperCase()}</span>
+              <strong className="credit-price">{t.price} <small>/ month</small></strong>
+              <p className="mono-note">CREDITS: TBC</p>
+            </article>
+          ))}
+        </div>
+        <p className="mono-note">Phase 2: 3 free packs every month.</p>
       </div>
     </section>
   )
@@ -1675,6 +1838,7 @@ function HomePage() {
         <PaperWorld source={source} />
         <AssemblyScene source={source} />
         <DeskMathSection source={source} />
+        <WorkedMarginSection source={source} />
         <AnyFile source={source} />
         <SystemSection />
         <SecuritySection />
@@ -1682,6 +1846,9 @@ function HomePage() {
         <QuestionsSection />
         <ProvenanceStrip />
         <PilotSection />
+        <FoundingPilotSection />
+        <TwoTierCtaSection source={source} />
+        <CreditPricingSection />
         <BookSection mailto={mailto} source={source} />
       </main>
       <Footer />
