@@ -997,21 +997,19 @@ function WorkedMarginSection({ source }: { source: string }) {
 
 function FoundingPilotSection() {
   return (
-    <section
-      className="box pending-owner"
-      id="founding-pilot"
-      aria-labelledby="founding-pilot-title"
-      data-pending-approval="PE-198"
-    >
-      <span className="pending-tag">PENDING OWNER WORDS</span>
+    <section className="box" id="founding-pilot" aria-labelledby="founding-pilot-title">
       <div className="box-inner">
         <div className="section-title reveal">
           <span data-box-tag="BOX 8B">BOX 8B</span>
           <h2 id="founding-pilot-title">Founding 3 UK Desks Pilot</h2>
         </div>
         <p className="guarantee">
-          <strong>Binary Guarantee:</strong> a 40%+ cut in clerk time with every field traced to
-          its source, or you pay £0.
+          <strong>Binary Guarantee:</strong> If the economics work, join one of 3 Founding UK Desk
+          14-day pilot slots (5 to 25 agreed standard UK import PDF packs): if Declarix does not cut
+          total maker+checker clerk handling time by at least 40% OR fails to link every proposed
+          value to a highlighted source line and flag cross-document contradictions clearly, you pay
+          £0. If it beats both marks, the pilot is capped at £500 total — and 100% credited into
+          Month 1 if you continue.
         </p>
       </div>
     </section>
@@ -1023,6 +1021,10 @@ function TwoTierCtaSection({ source }: { source: string }) {
     <section className="box" id="two-tier-cta" aria-labelledby="two-tier-title">
       <div className="box-inner">
         <h2 className="sr-only" id="two-tier-title">Two ways to start</h2>
+        <p className="two-tier-lead">
+          Start with a 20-minute numbers call or send 1 already-cleared, redacted UK import PDF pack
+          for a free 48-hour benchmark.
+        </p>
         <div className="start-cards">
           <article className="start-card primary-card">
             <span>TIER 1</span>
@@ -1031,16 +1033,19 @@ function TwoTierCtaSection({ source }: { source: string }) {
               Book the 20-minute numbers call
             </Button>
           </article>
-          <article className="start-card pending-owner" data-pending-approval="PE-198">
-            <span className="pending-tag">PENDING OWNER WORDS</span>
+          <article className="start-card">
             <span>TIER 2</span>
-            <p><strong>Send one redacted ugly pack. Results in 48 hours.</strong></p>
+            <p>
+              <strong>
+                Send 1 already-cleared, redacted UK import PDF pack for a free 48-hour benchmark.
+              </strong>
+            </p>
             <Button
               href={appPath('/tools/customs-document-pack-check/')}
               tone="secondary"
               onClick={() => track('cta_pack_check_click', { source })}
             >
-              Send one redacted ugly pack
+              Send 1 redacted pack
             </Button>
           </article>
         </div>
@@ -1051,32 +1056,32 @@ function TwoTierCtaSection({ source }: { source: string }) {
 
 function CreditPricingSection() {
   const tiers = [
-    { name: 'Desk', price: '£295' },
-    { name: 'Team', price: '£1,450' },
-    { name: 'Scale', price: '£2,750' },
+    { name: 'Founding Desk', price: '£295', credits: '100 credits; extra £2.75' },
+    { name: 'Founding Team', price: '£1,450', credits: '750 credits; extra £1.75' },
+    { name: 'Founding Scale', price: '£2,750', credits: '2,000 credits; extra £1.25' },
   ]
   return (
-    <section
-      className="box pending-owner"
-      id="credit-pricing"
-      aria-labelledby="credit-pricing-title"
-      data-pending-approval="PE-198"
-    >
-      <span className="pending-tag">PENDING OWNER WORDS</span>
+    <section className="box" id="credit-pricing" aria-labelledby="credit-pricing-title">
       <div className="box-inner">
         <div className="section-title reveal">
           <span data-box-tag="BOX 8C">BOX 8C</span>
           <h2 id="credit-pricing-title">Credit pricing</h2>
         </div>
+        <p className="credit-lead">
+          Post-pilot Founding Desk credit plans (upfront monthly billing via written quote).
+        </p>
         <div className="credit-cards">
           {tiers.map((t) => (
             <article className="start-card" key={t.name}>
               <span>{t.name.toUpperCase()}</span>
               <strong className="credit-price">{t.price} <small>/ month</small></strong>
-              <p className="mono-note">CREDITS: TBC</p>
+              <p className="mono-note">{t.credits}</p>
             </article>
           ))}
         </div>
+        <p className="mono-note">
+          One credit covers one standard UK import job up to 15 invoice lines / 25 pages.
+        </p>
         <p className="mono-note">Phase 2: 3 free packs every month.</p>
       </div>
     </section>
