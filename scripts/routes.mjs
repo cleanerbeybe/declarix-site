@@ -698,7 +698,7 @@ export const routes = [
         label: '06 · EXPIRY RULE',
         title: 'This page changes when the source changes.',
         paragraphs: [
-          'Declarix will review this resource when the government publishes its response, announces legislation, or sets an implementation timetable. The next scheduled review is 30 October 2026; check the official consultation page for a newer announcement in the meantime.',
+          'Declarix will review this resource when the government publishes its response, announces legislation, or sets an implementation timetable. The next scheduled review is 28 February 2027; check the official consultation page for a newer announcement in the meantime.',
         ],
       },
     ],

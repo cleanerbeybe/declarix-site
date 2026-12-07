@@ -1041,7 +1041,7 @@ function TwoTierCtaSection({ source }: { source: string }) {
               </strong>
             </p>
             <Button
-              href={appPath('/tools/customs-document-pack-check/')}
+              href="#book"
               tone="secondary"
               onClick={() => track('cta_pack_check_click', { source })}
             >
@@ -1395,9 +1395,9 @@ function PrivacyPage() {
             access, vendors, locations, retention classes, deletion behavior, and incident contacts.
           </p>
           <p>
-            This release does not activate Declarix product analytics or marketing cookies. Zoho
-            Bookings loads only after a visitor asks to view the diary and then handles the booking
-            information entered there.
+            Declarix uses PostHog, hosted in the EU, to count page views and button clicks on this
+            site. Declarix does not use marketing cookies. Zoho Bookings loads only after a visitor
+            asks to view the diary and then handles the booking information entered there.
           </p>
           <p>
             Customs records and short-lived operational artefacts may have different obligations.
