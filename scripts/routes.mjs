@@ -5,7 +5,7 @@ export const site = {
   contact: 'pack@getdeclarix.com',
   booking: 'https://declarixlimited.zohobookings.eu/#/declarixlimited',
   reviewedOn: '2026-07-17',
-  claimsVersion: '2.0.0',
+  claimsVersion: '3.0.0',
 }
 
 export const routes = [
