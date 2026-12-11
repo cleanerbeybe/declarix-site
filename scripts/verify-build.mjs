@@ -660,9 +660,11 @@ if (
   /rel="canonical"/.test(sampleFv04) ||
   (sampleFv04.match(/<h1(?:\s[^>]*)?>/g) || []).length !== 1 ||
   !sampleFv04.includes('SYNTHETIC SAMPLE DATA') ||
+  /confidence/i.test(sampleFv04) ||
+  !sampleFv04.includes('Open source PDF') ||
   sitemap.includes(sampleFv04Route.path)
 ) {
-  throw new Error('Sample fv-04 must be noindex, non-canonical, single-H1, labelled synthetic, and outside the sitemap')
+  throw new Error('Sample fv-04 must be noindex, non-canonical, single-H1, labelled synthetic, free of confidence figures, link to its source PDFs, and outside the sitemap')
 }
 
 const robots = await readFile(join(root, 'dist/robots.txt'), 'utf8')

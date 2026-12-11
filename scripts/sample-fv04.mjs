@@ -20,12 +20,11 @@ const DOCS = {
 const INV = 'commercial_invoice.pdf', PL = 'packing_list.pdf', BL = 'bill_of_lading.pdf', COO = 'certificate_of_origin.pdf', FR = 'freight_invoice.pdf'
 
 const val = (field) => (field && typeof field === 'object' && 'value' in field ? field.value : field)
-const conf = (field) => (field && typeof field === 'object' && 'confidence' in field ? field.confidence : null)
 
 export function sampleRows() {
   const { parties, shipment: sh, goods_items: goods, totals } = shipment
   const rows = []
-  const add = (group, label, field, sources, raw) => rows.push({ group, label, value: String(raw ?? val(field)), confidence: conf(field), sources })
+  const add = (group, label, field, sources, raw) => rows.push({ group, label, value: String(raw ?? val(field)), sources })
   const imp = parties.importer, exp = parties.exporter
   add('Importer', 'Importer name', imp.name, [INV, BL, COO, FR])
   add('Importer', 'Importer EORI', imp.eori_number, [INV])
@@ -69,21 +68,20 @@ const esc = (v) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
 export function renderSampleFv04(site, { navHtml, webmasterHtml }) {
   const rows = sampleRows()
   const docIds = Object.keys(DOCS)
-  const docList = docIds
-    .map((id, i) => `<button type="button" class="doc-tab" role="tab" data-doc="${id}" aria-selected="false" id="tab-${i}">${esc(DOCS[id])}<small>${id}</small></button>`)
-    .join('')
-  const docPanels = docIds
+  const pdf = (id) => `/sample/fv-04/${id}`
+  const docTable = docIds
     .map((id) => {
-      const mine = rows.filter((r) => r.sources.includes(id))
-      return `<section class="doc-panel" data-doc-panel="${id}" hidden><h2>${esc(DOCS[id])}</h2><p class="mono">${id} · ${mine.length} fields</p><p><a href="/sample/fv-04/${id}" target="_blank" rel="noopener">Open source PDF</a></p><ul>${mine.map((r) => `<li>${esc(r.group)} · ${esc(r.label)}: ${esc(r.value)}</li>`).join('')}</ul></section>`
+      const n = rows.filter((r) => r.sources.includes(id)).length
+      return `<li><a class="doc-link" href="${pdf(id)}" target="_blank" rel="noopener" data-src="${id}"><strong>${esc(DOCS[id])}</strong><span>${n} fields</span><em>Open source PDF ↗</em></a></li>`
     })
     .join('')
   const body = rows
     .map(
       (r, i) =>
-        `<tr tabindex="0" data-row="${i}" data-sources="${r.sources.join(' ')}"><td>${esc(r.group)}</td><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td><td>${r.confidence === null ? '' : r.confidence}</td><td>${r.sources.map((s) => `<span class="src" data-src="${s}">${esc(DOCS[s])}</span>`).join(' ')}</td></tr>`,
+        `<tr tabindex="0" data-row="${i}" data-label="${esc(r.label)}" data-value="${esc(r.value)}" data-sources="${r.sources.join(' ')}"${i === 0 ? ' class="active" aria-current="true"' : ''}><td data-col="Group">${esc(r.group)}</td><th scope="row" data-col="Field">${esc(r.label)}</th><td data-col="Value" class="val">${esc(r.value)}</td><td data-col="Source" class="srcs">${r.sources.map((s) => `<a class="src" href="${pdf(s)}" target="_blank" rel="noopener" data-src="${s}">${esc(DOCS[s])} ↗</a>`).join('')}</td></tr>`,
     )
     .join('')
+  const first = rows[0]
   return `<!doctype html>
 <html lang="en-GB">
   <head>
@@ -102,20 +100,52 @@ export function renderSampleFv04(site, { navHtml, webmasterHtml }) {
       .sample-label span{padding:4px 10px;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;background:#16313d;color:#fff}
       .pending-owner{outline:2px dashed #d99a1b;outline-offset:3px;display:block;margin:12px 0;padding:2px}
       .pending-owner .pending-tag{display:block;width:max-content;max-width:100%;margin:0 0 4px;padding:1px 6px;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#6b4300;background:#fde9b8}
-      .doc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-      .doc-tab{display:flex;flex-direction:column;align-items:flex-start;padding:8px 12px;border:1px solid #16313d;background:#fff;color:#16313d;font:inherit;cursor:pointer}
-      .doc-tab small{font:11px ui-monospace,monospace;opacity:.7}
-      .doc-tab[aria-selected="true"]{background:#16313d;color:#fff}
-      .doc-panel{border:1px solid #16313d;padding:12px 16px;margin-bottom:16px}
-      .doc-panel ul{margin:8px 0 0;padding-left:18px}
-      .table-wrap{overflow-x:auto;max-width:100%}
+      .trace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:16px}
+      .thread{position:sticky;top:16px;border:2px solid #16313d;background:#fff;padding:16px}
+      .thread-kicker{margin:0;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:#5a6b73}
+      .thread-field{margin:6px 0 2px;font-size:15px;font-weight:700;color:#16313d}
+      .thread-value{margin:0 0 12px;font:600 18px/1.35 ui-monospace,monospace;color:#16313d}
+      .thread-docs{display:flex;flex-direction:column;gap:8px}
+      .thread-open{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#16313d;color:#fff;font-weight:700;text-decoration:none;border:2px solid #16313d}
+      .thread-open span{font:600 12px ui-monospace,monospace;opacity:.85}
+      .thread-open:hover,.thread-open:focus-visible{background:#d99a1b;border-color:#d99a1b;color:#16313d}
       table.fields{border-collapse:collapse;width:100%;font-size:14px}
-      table.fields th,table.fields td{border:1px solid #c9d3d8;padding:6px 8px;text-align:left;vertical-align:top}
+      table.fields th,table.fields td{border:1px solid #c9d3d8;padding:8px 10px;text-align:left;vertical-align:top}
+      table.fields thead th{background:#eef2f4;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
       table.fields tr[data-row]{cursor:pointer}
-      table.fields tr.active{background:#fde9b8;outline:2px solid #d99a1b}
-      .src{display:inline-block;margin:1px 2px;padding:0 6px;border:1px solid #c9d3d8;font-size:12px}
-      .src.hl{background:#16313d;color:#fff;border-color:#16313d}
-      @media (max-width:640px){.sample{padding:16px}table.fields{font-size:13px}}
+      table.fields tr[data-row]:hover{background:#f6f8f9}
+      table.fields tr.active{background:#fde9b8;box-shadow:inset 4px 0 0 #d99a1b}
+      table.fields tr.active:hover{background:#fde9b8}
+      .val{font-family:ui-monospace,monospace}
+      .src{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border:1px solid #16313d;color:#16313d;font-size:12px;font-weight:600;text-decoration:none;background:#fff}
+      .src:hover,.src:focus-visible,tr.active .src{background:#16313d;color:#fff}
+      .docs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+      .doc-link{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #16313d;color:#16313d;text-decoration:none;background:#fff}
+      .doc-link span{font:12px ui-monospace,monospace;opacity:.75}
+      .doc-link em{font-style:normal;font-size:13px;font-weight:700}
+      .doc-link:hover,.doc-link:focus-visible,.doc-link.hl{background:#16313d;color:#fff}
+      @media (max-width:980px){
+        .trace{grid-template-columns:1fr}
+        .thread{position:sticky;top:auto;bottom:0;z-index:5;order:2;padding:10px 12px;box-shadow:0 -6px 18px rgba(22,49,61,.18)}
+        .thread-kicker{display:none}
+        .thread-field{margin:0;font-size:13px}
+        .thread-value{margin:0 0 8px;font-size:15px}
+        .thread-docs{flex-direction:row;flex-wrap:wrap;gap:6px}
+        .thread-open{flex:1 1 140px;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;font-size:14px;overflow-wrap:normal}
+        .thread-open span{font-size:11px}
+        .fields-wrap{order:1}
+      }
+      @media (max-width:640px){
+        .sample{padding:16px}
+        table.fields,table.fields tbody{display:block}
+        table.fields thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+        table.fields tr[data-row]{display:grid;grid-template-columns:1fr;gap:2px;margin:0 0 10px;padding:12px;border:1px solid #c9d3d8;background:#fff}
+        table.fields tr.active{box-shadow:inset 4px 0 0 #d99a1b;border-color:#d99a1b}
+        table.fields th,table.fields td{border:0;padding:0}
+        table.fields td[data-col="Group"]{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#5a6b73}
+        table.fields th[data-col="Field"]{font-size:15px}
+        table.fields td.val{font-size:15px;margin-bottom:6px}
+      }
     </style>
   </head>
   <body>
@@ -130,34 +160,52 @@ export function renderSampleFv04(site, { navHtml, webmasterHtml }) {
         <p class="sample-label"><span>SYNTHETIC SAMPLE DATA</span><span>Job SYNTH-FV04</span></p>
         <h1>${esc(sampleFv04Route.h1)}</h1>
         <p class="pending-owner" data-pending-approval="P1-3"><span class="pending-tag">PENDING OWNER WORDS</span>[OWNER WORDS: one-line explainer for this sample]</p>
-        <h2>Source documents</h2>
-        <div class="doc-tabs" role="tablist" aria-label="Source documents">${docList}</div>
-        ${docPanels}
-        <h2>Fields</h2>
-        <div class="table-wrap"><table class="fields"><thead><tr><th>Group</th><th>Field</th><th>Value</th><th>Confidence</th><th>Source document</th></tr></thead><tbody>${body}</tbody></table></div>
+        <div class="trace">
+          <div class="fields-wrap">
+            <h2 id="fields-h">Fields</h2>
+            <table class="fields" aria-labelledby="fields-h"><thead><tr><th>Group</th><th>Field</th><th>Value</th><th>Source document</th></tr></thead><tbody>${body}</tbody></table>
+          </div>
+          <aside class="thread" aria-labelledby="thread-h" aria-live="polite">
+            <p class="thread-kicker" id="thread-h">SOURCE THREAD</p>
+            <p class="thread-field" data-thread-field>${esc(first.label)}</p>
+            <p class="thread-value" data-thread-value>${esc(first.value)}</p>
+            <div class="thread-docs" data-thread-docs>${first.sources.map((s) => `<a class="thread-open" href="${pdf(s)}" target="_blank" rel="noopener">${esc(DOCS[s])}<span>Open source PDF ↗</span></a>`).join('')}</div>
+          </aside>
+        </div>
+        <h2 id="docs-h">Source documents</h2>
+        <ul class="docs" aria-labelledby="docs-h">${docTable}</ul>
       </main>
       <footer class="footer"><span>${site.company.toUpperCase()} · COMPANY ${site.companyNumber}</span><nav><a href="/privacy/">PRIVACY</a><a href="/security/">SECURITY</a><a href="/terms/">TERMS</a></nav></footer>
     </div>
     <script>
       (function () {
-        var tabs = document.querySelectorAll('.doc-tab');
-        var panels = document.querySelectorAll('.doc-panel');
+        var NAMES = ${JSON.stringify(DOCS)};
         var rows = document.querySelectorAll('tr[data-row]');
-        function showDoc(id) {
-          tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.doc === id)); });
-          panels.forEach(function (p) { p.hidden = p.dataset.docPanel !== id; });
-        }
+        var fieldEl = document.querySelector('[data-thread-field]');
+        var valueEl = document.querySelector('[data-thread-value]');
+        var docsEl = document.querySelector('[data-thread-docs]');
+        var docLinks = document.querySelectorAll('.doc-link');
         function pick(row) {
-          rows.forEach(function (r) { r.classList.toggle('active', r === row); });
+          rows.forEach(function (r) { var on = r === row; r.classList.toggle('active', on); if (on) { r.setAttribute('aria-current', 'true'); } else { r.removeAttribute('aria-current'); } });
           var srcs = row.dataset.sources.split(' ');
-          document.querySelectorAll('.src').forEach(function (s) { s.classList.toggle('hl', row.contains(s) && srcs.indexOf(s.dataset.src) > -1); });
-          showDoc(srcs[0]);
+          fieldEl.textContent = row.dataset.label;
+          valueEl.textContent = row.dataset.value;
+          docsEl.textContent = '';
+          srcs.forEach(function (id) {
+            var a = document.createElement('a');
+            a.className = 'thread-open'; a.href = '/sample/fv-04/' + id; a.target = '_blank'; a.rel = 'noopener';
+            a.textContent = NAMES[id];
+            var s = document.createElement('span'); s.textContent = 'Open source PDF ↗'; a.appendChild(s);
+            docsEl.appendChild(a);
+          });
+          docLinks.forEach(function (d) { d.classList.toggle('hl', srcs.indexOf(d.dataset.src) > -1); });
         }
-        tabs.forEach(function (t) { t.addEventListener('click', function () { showDoc(t.dataset.doc); }); });
         rows.forEach(function (r) {
-          r.addEventListener('click', function () { pick(r); });
-          r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r); } });
+          r.addEventListener('click', function (e) { if (e.target.closest('a')) return; pick(r); });
+          r.addEventListener('keydown', function (e) { if (e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(r); } });
+          r.addEventListener('focusin', function () { pick(r); });
         });
+        if (rows[0]) pick(rows[0]);
       })();
     </script>
   </body>
