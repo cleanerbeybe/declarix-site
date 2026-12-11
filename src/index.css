@@ -3756,3 +3756,9 @@ input[type='range'] {
   .exc-panel{padding:12px;min-height:400px}
 }
 @media print{.exc-panel{display:none!important}}
+
+/* P1-3 owner-word slots (pending approval) */
+.pending-owner{outline:2px dashed #d99a1b;outline-offset:3px;position:relative;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.pending-owner .pending-tag{display:block;width:max-content;max-width:100%;margin:0 0 6px;padding:1px 6px;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#6b4300;background:#fde9b8;border-radius:2px}
+.hero-title .pending-owner{display:block;font-size:clamp(26px,3.4vw,44px);line-height:1.15}
+.cta-row .pending-owner{height:auto;min-height:44px;flex-direction:column;align-items:flex-start;text-align:left}

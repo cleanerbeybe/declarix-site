@@ -10,11 +10,12 @@ import { aggregateCsv, reports } from './reports.mjs'
 import { economicsRoute } from './preparation-economics.mjs'
 import { roiRoute } from './roi-calculator.mjs'
 import { routes, site } from './routes.mjs'
+import { sampleFv04Route } from './sample-fv04.mjs'
 import { tools } from './tools.mjs'
 import { calculateValueDutyScenario, valueDutyWorkpapers } from './value-duty-workpapers.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const contract = JSON.parse(await readFile(join(root, 'contracts/public-claims.v3.0.0.json'), 'utf8'))
+const contract = JSON.parse(await readFile(join(root, 'contracts/public-claims.v3.1.0.json'), 'utf8'))
 const publicEori = resolvePublicEoriReleaseConfig()
 
 if (contract.manifest_version !== site.claimsVersion) {
@@ -38,6 +39,7 @@ const publicSources = [
   'scripts/authority-library.mjs',
   'scripts/reports.mjs',
   'scripts/value-duty-workpapers.mjs',
+  'scripts/sample-fv04.mjs',
 ]
 const publicSourceText = []
 for (const source of publicSources) {
@@ -650,6 +652,17 @@ if (
   !bookingConfirmed.includes("event: 'booking_completed'")
 ) {
   throw new Error('Booking confirmation must be noindex, non-canonical, single-H1, and emit booking_completed')
+}
+
+const sampleFv04 = await readFile(join(root, `dist${sampleFv04Route.path}index.html`), 'utf8')
+if (
+  !sampleFv04.includes('noindex,follow') ||
+  /rel="canonical"/.test(sampleFv04) ||
+  (sampleFv04.match(/<h1(?:\s[^>]*)?>/g) || []).length !== 1 ||
+  !sampleFv04.includes('SYNTHETIC SAMPLE DATA') ||
+  sitemap.includes(sampleFv04Route.path)
+) {
+  throw new Error('Sample fv-04 must be noindex, non-canonical, single-H1, labelled synthetic, and outside the sitemap')
 }
 
 const robots = await readFile(join(root, 'dist/robots.txt'), 'utf8')

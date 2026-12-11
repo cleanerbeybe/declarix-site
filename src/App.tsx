@@ -67,15 +67,17 @@ function Button({
   tone = 'primary',
   onClick,
   className = '',
+  'data-pending-approval': pendingApproval,
 }: {
   href: string
   children: ReactNode
   tone?: ButtonTone
   onClick?: () => void
   className?: string
+  'data-pending-approval'?: string
 }) {
   return (
-    <a className={`btn btn-${tone} ${className}`} href={href} onClick={onClick}>
+    <a className={`btn btn-${tone} ${className}`} href={href} onClick={onClick} data-pending-approval={pendingApproval}>
       {children}
     </a>
   )
@@ -443,9 +445,9 @@ function Hero({ source }: { source: string }) {
         </p>
         <h1 className="hero-title" id="hero-title">
           <span className="hero-line">
-            <span>
-              Up to <span className="nowrap">3× more</span> declarations{' '}
-              <span className="nowrap">per clerk.</span>
+            <span className="pending-owner" data-pending-approval="P1-3">
+              <span className="pending-tag">PENDING OWNER WORDS</span>
+              [OWNER WORDS: new hero headline — exceptions-first]
             </span>
           </span>
         </h1>
@@ -460,8 +462,13 @@ function Hero({ source }: { source: string }) {
           <Button href="#job" tone="secondary" onClick={() => track('cta_3x_click', { source })}>
             See where the 3× comes from
           </Button>
-          <Button href="#book" onClick={() => track('cta_book_click', { source })}>
-            Book the 20-minute numbers call
+          <Button href="#book" className="pending-owner" data-pending-approval="P1-3" onClick={() => track('cta_book_click', { source })}>
+            <span className="pending-tag">PENDING OWNER WORDS</span>
+            [OWNER WORDS: primary CTA — candidate "Free 48-Hour Redacted Pack Benchmark"]
+          </Button>
+          <Button href="#book" tone="secondary" className="pending-owner" data-pending-approval="P1-3" onClick={() => track('cta_book_click', { source })}>
+            <span className="pending-tag">PENDING OWNER WORDS</span>
+            [OWNER WORDS: secondary CTA — candidate "20-Minute Customs Desk Capacity Audit"]
           </Button>
         </div>
       </div>

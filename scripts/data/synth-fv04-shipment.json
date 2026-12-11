@@ -1,0 +1,213 @@
+{
+  "job_ref": "SYNTH-FV04",
+  "lrn": {
+    "value": "LRN-20261024-FV04",
+    "confidence": 0.95
+  },
+  "direction": "IMPORT",
+  "parties": {
+    "importer": {
+      "name": {
+        "value": "Wrenfield Home Textiles Ltd",
+        "confidence": 0.95
+      },
+      "eori_number": {
+        "value": "GB000000000018",
+        "confidence": 0.95
+      },
+      "address": {
+        "line1": "Unit 9, Canal Wharf",
+        "line2": null,
+        "city": "Dartford",
+        "region": null,
+        "postal_code": "DA1 9ZZ",
+        "country_code": "GB"
+      }
+    },
+    "exporter": {
+      "name": {
+        "value": "Kaveri Handloom Exports Pvt Ltd",
+        "confidence": 0.9
+      },
+      "eori_number": null,
+      "address": {
+        "line1": "77 Sample Mill Road",
+        "line2": null,
+        "city": "Tiruppur",
+        "region": null,
+        "postal_code": "641000",
+        "country_code": "IN"
+      }
+    }
+  },
+  "shipment": {
+    "transport_mode": {
+      "value": "Sea",
+      "confidence": 0.9
+    },
+    "vessel_name": {
+      "value": "Bengal Courier",
+      "confidence": 0.9
+    },
+    "voyage_number": {
+      "value": "112E",
+      "confidence": 0.9
+    },
+    "container_numbers": [
+      "XPKU1800185"
+    ],
+    "port_of_loading": {
+      "value": "INMAA",
+      "confidence": 0.9
+    },
+    "port_of_discharge": {
+      "value": "GBLGP",
+      "confidence": 0.9
+    },
+    "country_of_origin": {
+      "value": "IN",
+      "confidence": 0.9
+    },
+    "country_of_destination": {
+      "value": "GB",
+      "confidence": 0.95
+    },
+    "departure_date": {
+      "value": "2026-10-30",
+      "confidence": 0.9
+    },
+    "arrival_date": {
+      "value": "2026-11-19",
+      "confidence": 0.9
+    },
+    "invoice_date": {
+      "value": "2026-10-24",
+      "confidence": 0.95
+    },
+    "invoice_number": {
+      "value": "KHE-2026-0733",
+      "confidence": 0.95
+    },
+    "bill_of_lading_number": {
+      "value": "SCS-MAA-261030-1187",
+      "confidence": 0.9
+    },
+    "incoterms": {
+      "value": "FOB",
+      "confidence": 0.95
+    },
+    "incoterms_location": "Chennai, India",
+    "currency": {
+      "value": "USD",
+      "confidence": 0.95
+    }
+  },
+  "goods_items": [
+    {
+      "item_number": 1,
+      "description": {
+        "value": "Cotton bed linen sets, printed",
+        "confidence": 0.9
+      },
+      "hs_code": {
+        "value": "6302210000",
+        "confidence": 0.95
+      },
+      "quantity": {
+        "value": 2000,
+        "confidence": 0.95
+      },
+      "unit": "SET",
+      "net_weight_kg": {
+        "value": 1800.0,
+        "confidence": 0.9
+      },
+      "gross_weight_kg": {
+        "value": 2000.0,
+        "confidence": 0.9
+      },
+      "item_value": {
+        "value": 16000.0,
+        "confidence": 0.95
+      },
+      "currency": "USD",
+      "country_of_origin": {
+        "value": "IN",
+        "confidence": 0.9
+      },
+      "preference_claimed": "The exporter declares that these products are of Indian preferential origin and claims preference.",
+      "package_count": 80,
+      "package_type": "CT",
+      "marks_and_numbers": null
+    },
+    {
+      "item_number": 2,
+      "description": {
+        "value": "Cotton terry towels",
+        "confidence": 0.9
+      },
+      "hs_code": {
+        "value": "6302600000",
+        "confidence": 0.95
+      },
+      "quantity": {
+        "value": 3000,
+        "confidence": 0.95
+      },
+      "unit": "PCS",
+      "net_weight_kg": {
+        "value": 900.0,
+        "confidence": 0.9
+      },
+      "gross_weight_kg": {
+        "value": 1010.0,
+        "confidence": 0.9
+      },
+      "item_value": {
+        "value": 6000.0,
+        "confidence": 0.95
+      },
+      "currency": "USD",
+      "country_of_origin": {
+        "value": "IN",
+        "confidence": 0.9
+      },
+      "preference_claimed": "The exporter declares that these products are of Indian preferential origin and claims preference.",
+      "package_count": 30,
+      "package_type": "cartons",
+      "marks_and_numbers": null
+    }
+  ],
+  "totals": {
+    "total_gross_weight_kg": {
+      "value": 3010.0,
+      "confidence": 0.9
+    },
+    "total_net_weight_kg": {
+      "value": 2700.0,
+      "confidence": 0.9
+    },
+    "invoice_total": {
+      "value": 22000.0,
+      "confidence": 0.95
+    },
+    "invoice_currency": "USD",
+    "freight_cost": {
+      "value": 1650.0,
+      "confidence": 0.95
+    },
+    "freight_currency": "USD",
+    "total_packages": {
+      "value": 110,
+      "confidence": 0.9
+    },
+    "total_items": 2
+  },
+  "source_documents": [
+    "commercial_invoice.pdf",
+    "packing_list.pdf",
+    "bill_of_lading.pdf",
+    "certificate_of_origin.pdf",
+    "freight_invoice.pdf"
+  ]
+}

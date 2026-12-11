@@ -14,6 +14,7 @@ import { economicsRoute, renderPreparationEconomics } from './preparation-econom
 import { renderPricingTable } from './pricing.mjs'
 import { roiRoute, renderRoiCalculator } from './roi-calculator.mjs'
 import { routes, site } from './routes.mjs'
+import { renderSampleFv04, sampleFv04Route } from './sample-fv04.mjs'
 import { renderTool, tools } from './tools.mjs'
 import { renderValueDutyWorkpaper, valueDutyWorkpapers } from './value-duty-workpapers.mjs'
 
@@ -700,6 +701,10 @@ await writeFile(join(dist, 'llms.txt'), llms)
 await writeFile(join(dist, 'llms-full.txt'), llmsFull)
 
 await writeFile(join(dist, '404.html'), renderNotFound())
+// Noindex preview route: intentionally not in the sitemap.
+await mkdir(join(dist, sampleFv04Route.path.slice(1)), { recursive: true })
+await writeFile(join(dist, sampleFv04Route.path.slice(1), 'index.html'), renderSampleFv04(site, { navHtml: routeLinks(), webmasterHtml: webmasterTags() }))
+
 await mkdir(join(dist, 'booking-confirmed'), { recursive: true })
 await writeFile(join(dist, 'booking-confirmed', 'index.html'), renderBookingConfirmed())
 await writeFile(join(dist, '.nojekyll'), '')
