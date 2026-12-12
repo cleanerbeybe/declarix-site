@@ -3770,3 +3770,13 @@ input[type='range'] {
 .solve-steps .start-card p{margin:0 0 6px}
 #agitate .start-card p,#free-tools .start-card p{margin:0 0 8px;text-transform:none}
 .pending-owner .pending-tag + p{margin-top:0}
+
+/* PE-217 Option A: keep both hero CTAs and the trust line above the 1440x900 fold (layout only, no copy change) */
+@media (min-width:981px){
+  .hero-section:has(.exc-panel){padding-top:24px;padding-bottom:132px}
+  .hero-section:has(.exc-panel) .hero-copy{gap:12px}
+  .hero-section:has(.exc-panel) .hero-title{font-size:clamp(40px,3.75vw,56px);line-height:1}
+  .hero-section:has(.exc-panel) .hero-support{font-size:19px}
+  .hero-section:has(.exc-panel) .hero-body{font-size:17px;line-height:1.5}
+  .hero-section:has(.exc-panel) .trust-micro{margin-top:4px}
+}
