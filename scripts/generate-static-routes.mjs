@@ -15,6 +15,7 @@ import { renderPricingTable } from './pricing.mjs'
 import { roiRoute, renderRoiCalculator } from './roi-calculator.mjs'
 import { routes, site } from './routes.mjs'
 import { renderSampleFv04, sampleFv04Route } from './sample-fv04.mjs'
+import { ddShieldRoute, renderDdShield } from './dd-shield.mjs'
 import { renderTool, tools } from './tools.mjs'
 import { renderValueDutyWorkpaper, valueDutyWorkpapers } from './value-duty-workpapers.mjs'
 
@@ -66,6 +67,7 @@ function routeLinks() {
     ['WORKFLOWS', '/customs-workflows/gmr-gvms-checklist/'],
     ['HMRC BURDEN', '/research/hmrc-customs-administrative-burden-explorer-2026/'],
     ['SECURITY', '/security/'],
+    ['D&amp;D SHIELD', '/dd-shield/'],
     ['ABOUT', '/about/'],
   ]
   return links.map(([label, path]) => `<a href="${path}">${label}</a>`).join('')
@@ -654,6 +656,7 @@ const indexableRoutes = [
   ...(publicEori.enabled ? [eoriChecker] : []),
   ...radarRoutes,
   ...authorityRoutes,
+  ddShieldRoute,
 ]
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -704,6 +707,9 @@ await writeFile(join(dist, '404.html'), renderNotFound())
 // Noindex preview route: intentionally not in the sitemap.
 await mkdir(join(dist, sampleFv04Route.path.slice(1)), { recursive: true })
 await writeFile(join(dist, sampleFv04Route.path.slice(1), 'index.html'), renderSampleFv04(site, { navHtml: routeLinks(), webmasterHtml: webmasterTags() }))
+
+await mkdir(join(dist, ddShieldRoute.path.slice(1)), { recursive: true })
+await writeFile(join(dist, ddShieldRoute.path.slice(1), 'index.html'), renderDdShield(site, { navHtml: routeLinks(), webmasterHtml: webmasterTags() }))
 
 await mkdir(join(dist, 'booking-confirmed'), { recursive: true })
 await writeFile(join(dist, 'booking-confirmed', 'index.html'), renderBookingConfirmed())

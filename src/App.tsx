@@ -68,6 +68,7 @@ function Button({
   onClick,
   className = '',
   'data-pending-approval': pendingApproval,
+  'data-pending-route': pendingRoute,
 }: {
   href: string
   children: ReactNode
@@ -75,9 +76,10 @@ function Button({
   onClick?: () => void
   className?: string
   'data-pending-approval'?: string
+  'data-pending-route'?: string
 }) {
   return (
-    <a className={`btn btn-${tone} ${className}`} href={href} onClick={onClick} data-pending-approval={pendingApproval}>
+    <a className={`btn btn-${tone} ${className}`} href={href} onClick={onClick} data-pending-approval={pendingApproval} data-pending-route={pendingRoute}>
       {children}
     </a>
   )
@@ -438,39 +440,43 @@ function Hero({ source }: { source: string }) {
       <HeroMedia />
       <div className="hero-copy">
         <p className="kicker reveal">
-          FOR CUSTOMS BROKERS & FREIGHT FORWARDERS WHO CLEAR THEIR OWN ENTRIES
+          BUILT IN LEICESTER FOR INDEPENDENT UK CUSTOMS DESKS
           <span className="kicker-line2">
             EXCEPTIONS FIRST: DECLARIX CLEARS WHAT AGREES AND SHOWS YOUR CLERK WHAT DOES NOT.
           </span>
         </p>
         <h1 className="hero-title" id="hero-title">
           <span className="hero-line">
-            <span className="pending-owner" data-pending-approval="P1-3">
-              <span className="pending-tag">PENDING OWNER WORDS</span>
-              [OWNER WORDS: new hero headline — exceptions-first]
-            </span>
+            Make more profit on every UK import declaration — with the same team and same software.
           </span>
         </h1>
         <p className="hero-support reveal">No new headcount. More margin on every declaration.</p>
         <p className="hero-body reveal">
-          Declarix reads the whole customs job — emails, invoices, scans, packing lists and
-          spreadsheets — then builds a CDS-ready entry pack for Sequoia, Descartes or your customer
-          integration. Your clerk checks the evidence instead of building the entry field by field.
+          Declarix sits silently behind your shared imports inbox ahead of Sequoia, Descartes, or BluJay. It builds the draft H1 declaration, runs senior-level cross-checks, writes the client chase email before the 3pm cut-off, and saves a signed 4-year HMRC audit trail.
         </p>
         <p className="price-cue reveal">TYPICAL PROCESSING: ~200 SECONDS · EVERY FIELD LINKED TO ITS SOURCE</p>
         <div className="cta-row reveal">
           <Button href="#job" tone="secondary" onClick={() => track('cta_3x_click', { source })}>
             See where the 3× comes from
           </Button>
-          <Button href="#book" className="pending-owner" data-pending-approval="P1-3" onClick={() => track('cta_book_click', { source })}>
-            <span className="pending-tag">PENDING OWNER WORDS</span>
-            [OWNER WORDS: primary CTA — candidate "Free 48-Hour Redacted Pack Benchmark"]
+          <Button href="#book" onClick={() => track('cta_book_click', { source })}>
+            Book a 15-Min Live Pack & Margin Call
           </Button>
-          <Button href="#book" tone="secondary" className="pending-owner" data-pending-approval="P1-3" onClick={() => track('cta_book_click', { source })}>
-            <span className="pending-tag">PENDING OWNER WORDS</span>
-            [OWNER WORDS: secondary CTA — candidate "20-Minute Customs Desk Capacity Audit"]
+          <Button
+            href="#free-tools"
+            tone="secondary"
+            className="pending-owner"
+            data-pending-approval="PE-217"
+            data-pending-route="/tools/customs-broker-margin-calculator/"
+            onClick={() => track('cta_margin_test_click', { source })}
+          >
+            <span className="pending-tag">ROUTE PENDING</span>
+            Run the 3-Min H1 Margin Stress Test (Free)
           </Button>
         </div>
+        <p className="trust-micro reveal">
+          Keep your existing filing system & port badges · Declarix never submits to HMRC · Your clerk reviews and stays in full control.
+        </p>
       </div>
       <ExceptionsPanel />
       <div className="hero-pile" aria-hidden="true">
@@ -1002,6 +1008,119 @@ function WorkedMarginSection({ source }: { source: string }) {
   )
 }
 
+function ProblemSection() {
+  return (
+    <section className="box" id="problem" aria-labelledby="problem-title">
+      <div className="box-inner">
+        <div className="section-title reveal">
+          <h2 id="problem-title">Your entry fees are flat. Messy client packs are not.</h2>
+        </div>
+        <p className="standfirst reveal">
+          Independent UK customs desks charge £20 to £50 an entry while paying £30,000 to £40,000 a year for experienced clerks who are nearly impossible to hire. Clean single-line imports make healthy margin. Messy multi-document jobs — missing EORIs, separate FOB freight bills, 9 kg packing-list clashes, and vague "parts/spares" descriptions — wipe it out.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+function AgitateSection() {
+  const cards = [
+    ['The 2:30pm Chase Trap:', "Broken client emails sit unread in the shared inbox until mid-day. By the time a clerk spots a missing freight bill or origin proof, you miss HMRC's 3pm NCH sea cut-off — pushing the box into another day at the port."],
+    ['Silent AI Guessing & Junior Rework:', 'Generic OCR tools guess silently when documents disagree. Under indirect representation, your firm shares joint HMRC C18 liability — so senior declarants end up manually double-checking juniors anyway.'],
+    ['"What" Was Filed vs. "Why" It Was Chosen:', 'Sequoia, Descartes, and Multifreight store the XML you submitted, not why your clerk chose that DE 4/9 freight split or overrode a weight clash. With BSI PAS 41201:2026 and HMRC tightening broker oversight, digging through old Outlook threads during an audit is a liability.'],
+  ]
+  return (
+    <section className="box" id="agitate" aria-labelledby="agitate-title">
+      <div className="box-inner">
+        <div className="section-title reveal">
+          <h2 id="agitate-title">Where half your desk's morning disappears before Sequoia even opens</h2>
+        </div>
+        <div className="credit-cards">
+          {cards.map(([title, text]) => (
+            <article className="start-card" key={title}>
+              <p><strong>{title}</strong></p>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function SolveSection() {
+  const steps = [
+    ['Silently Monitors Your Shared Inbox (imports@):', 'Connects in 60 seconds via a standard Microsoft 365 or Google Workspace auto-copy rule. No desktop software, no manual per-email forwarding by clerks. Client replies on the same thread attach automatically to the same job.'],
+    ['Runs Senior-Level Cross-Checks (Zero Silent Guesses):', 'Reads PDFs, Outlook .msg/.eml threads, and spreadsheets together. Flags missing mandatory docs, EORI gaps (DE 3/16), weight/arithmetic clashes (DE 6/1 vs 6/5), missing FOB/EXW freight (DE 4/9), and origin proof gaps (DE 4/17) — highlighting the exact conflicting line on screen.'],
+    ['Drafts the Client Chase Email Instantly:', 'Generates a clear, polite client query draft the minute a messy pack lands, so missing info gets chased at 09:05am instead of 2:30pm.'],
+    ['Quick Clerk Approval -> Your CMS + 4-Year HMRC Proof File:', 'Choose single-senior-clerk sign-off for speed or two-person maker-checker for juniors and AEO/PAS 41201 desks. Export offline XSD-validated ASM Sequoia XML or a screen-ordered Keying Sheet for Descartes, BluJay (e2open), Multifreight, or CargoWise — alongside a signed 4-year Evidence Pack PDF.'],
+  ]
+  return (
+    <section className="box" id="solve" aria-labelledby="solve-title">
+      <div className="box-inner">
+        <div className="section-title reveal">
+          <h2 id="solve-title">One monitored inbox in front of your existing filing software</h2>
+        </div>
+        <p className="standfirst reveal">
+          Declarix reads the whole customs job — emails, invoices, scans, packing lists and
+          spreadsheets — then builds a CDS-ready entry pack for Sequoia, Descartes or your customer
+          integration. Your clerk checks the evidence instead of building the entry field by field.
+        </p>
+        <ol className="solve-steps">
+          {steps.map(([title, text]) => (
+            <li className="start-card" key={title}>
+              <p><strong>{title}</strong></p>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function FreeToolsSection() {
+  const tools = [
+    ['3-Min Underwater H1 Margin Stress Test', '/tools/customs-broker-margin-calculator'],
+    ['30-Sec UK CDS DE 4/9 (AP/AQ) & 9WKS Worksheet Calculator', '/tools/cds-de-4-9-calculator'],
+    ['60-Sec BSI PAS 41201:2026 & 1–10 HMRC Audit Scale', '/tools/pas-41201-readiness-check'],
+    ['Free GB EORI Checker', '/tools/uk-eori-checker'],
+  ]
+  return (
+    <section className="box" id="free-tools" aria-labelledby="free-tools-title">
+      <div className="box-inner">
+        <div className="section-title reveal">
+          <h2 id="free-tools-title">Try our free UK customs tools first — zero client files, zero login</h2>
+        </div>
+        <div className="credit-cards">
+          {tools.map(([name, route]) => (
+            <article className="start-card pending-owner" data-pending-approval="PE-217" data-pending-route={route} key={name}>
+              <span className="pending-tag">ROUTE PENDING</span>
+              <p><strong>{name}</strong></p>
+            </article>
+          ))}
+          <article className="start-card">
+            <p><strong><a href="/sample/fv-04/">fv-04 synthetic sample walkthrough</a></strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function DdShieldLinkSection() {
+  return (
+    <section className="box" id="dd-shield-link" aria-labelledby="dd-shield-link-title">
+      <div className="box-inner">
+        <h2 className="sr-only" id="dd-shield-link-title">Declarix D&amp;D Shield for sea freight forwarders</h2>
+        <p className="standfirst">
+          Move sea containers on your own Master B/Ls? See how Declarix D&D Shield prevents avoidable quay rent and audits Maersk, MSC, and Felixstowe D&D bills from the exact same inbox -&gt; <a href="/dd-shield/">Explore D&D Shield</a> (/dd-shield)
+        </p>
+      </div>
+    </section>
+  )
+}
+
 function FoundingPilotSection() {
   return (
     <section className="box" id="founding-pilot" aria-labelledby="founding-pilot-title">
@@ -1018,6 +1137,10 @@ function FoundingPilotSection() {
           £0. If it beats both marks, the pilot is capped at £500 total — and 100% credited into
           Month 1 if you continue.
         </p>
+        <div className="pending-owner" data-pending-approval="PE-217">
+          <span className="pending-tag">PENDING OWNER WORDS</span>
+          <p><strong>First 3–5 Founding UK Desks: 14 Days + 25 Free Credits (£0 Cash)</strong> — conditional on running ≥10 real H1 packs, two 10-minute feedback calls, and an honest quote + 2 peer intros if Declarix beats ≥40% clerk prep-time cut with full source-line trace.</p>
+        </div>
       </div>
     </section>
   )
@@ -1042,6 +1165,7 @@ function TwoTierCtaSection({ source }: { source: string }) {
           </article>
           <article className="start-card">
             <span>TIER 2</span>
+            <span className="pending-owner" data-pending-approval="PE-217"><span className="pending-tag">PENDING OWNER WORDS</span>48-hour redacted pack</span>
             <p>
               <strong>
                 Send 1 already-cleared, redacted UK import PDF pack for a free 48-hour benchmark.
@@ -1063,9 +1187,9 @@ function TwoTierCtaSection({ source }: { source: string }) {
 
 function CreditPricingSection() {
   const tiers = [
-    { name: 'Founding Desk', price: '£295', credits: '100 credits; extra £2.75' },
-    { name: 'Founding Team', price: '£1,450', credits: '750 credits; extra £1.75' },
-    { name: 'Founding Scale', price: '£2,750', credits: '2,000 credits; extra £1.25' },
+    { name: 'Founding Desk', price: '£295', credits: '100 credits; extra £2.75', perPack: '£2.95/pack' },
+    { name: 'Founding Team', price: '£1,450', credits: '750 credits; extra £1.75', perPack: '£1.93/pack' },
+    { name: 'Founding Scale', price: '£2,750', credits: '2,000 credits; extra £1.25', perPack: '£1.38/pack' },
   ]
   return (
     <section className="box" id="credit-pricing" aria-labelledby="credit-pricing-title">
@@ -1083,6 +1207,10 @@ function CreditPricingSection() {
               <span>{t.name.toUpperCase()}</span>
               <strong className="credit-price">{t.price} <small>/ month</small></strong>
               <p className="mono-note">{t.credits}</p>
+              <p className="mono-note pending-owner" data-pending-approval="PE-217">
+                <span className="pending-tag">PENDING OWNER WORDS</span>
+                {t.perPack}
+              </p>
             </article>
           ))}
         </div>
@@ -1847,10 +1975,15 @@ function HomePage() {
       <Header source={source} setSource={setSource} />
       <main>
         <Hero source={source} />
+        <ProblemSection />
+        <AgitateSection />
+        <SolveSection />
         <PaperWorld source={source} />
         <AssemblyScene source={source} />
         <DeskMathSection source={source} />
         <WorkedMarginSection source={source} />
+        <FreeToolsSection />
+        <DdShieldLinkSection />
         <AnyFile source={source} />
         <SystemSection />
         <SecuritySection />

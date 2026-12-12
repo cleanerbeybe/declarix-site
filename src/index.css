@@ -3762,3 +3762,11 @@ input[type='range'] {
 .pending-owner .pending-tag{display:block;width:max-content;max-width:100%;margin:0 0 6px;padding:1px 6px;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#6b4300;background:#fde9b8;border-radius:2px}
 .hero-title .pending-owner{display:block;font-size:clamp(26px,3.4vw,44px);line-height:1.15}
 .cta-row .pending-owner{height:auto;min-height:44px;flex-direction:column;align-items:flex-start;text-align:left}
+
+/* PE-217 Option A preview */
+.trust-micro{margin:14px 0 0;max-width:62ch;font-size:13px;line-height:1.5;opacity:.85}
+.solve-steps{list-style:decimal;margin:24px 0 0;padding:0 0 0 24px;display:grid;gap:12px}
+.solve-steps .start-card{display:block}
+.solve-steps .start-card p{margin:0 0 6px}
+#agitate .start-card p,#free-tools .start-card p{margin:0 0 8px;text-transform:none}
+.pending-owner .pending-tag + p{margin-top:0}

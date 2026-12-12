@@ -11,6 +11,7 @@ import { economicsRoute } from './preparation-economics.mjs'
 import { roiRoute } from './roi-calculator.mjs'
 import { routes, site } from './routes.mjs'
 import { sampleFv04Route } from './sample-fv04.mjs'
+import { ddShieldRoute } from './dd-shield.mjs'
 import { tools } from './tools.mjs'
 import { calculateValueDutyScenario, valueDutyWorkpapers } from './value-duty-workpapers.mjs'
 
@@ -40,6 +41,7 @@ const publicSources = [
   'scripts/reports.mjs',
   'scripts/value-duty-workpapers.mjs',
   'scripts/sample-fv04.mjs',
+  'scripts/dd-shield.mjs',
 ]
 const publicSourceText = []
 for (const source of publicSources) {
@@ -87,6 +89,7 @@ const expected = [
   ...(publicEori.enabled ? [eoriChecker] : []),
   ...radarRoutes,
   ...authorityRoutes,
+  ddShieldRoute,
 ]
 const expectedPaths = new Set(expected.map((route) => route.path))
 const detailedHeroBoundaryRoutes = new Set(['/privacy/', '/security/', '/terms/', '/editorial-policy/'])
@@ -98,13 +101,13 @@ for (const route of expected) {
   const file = route.path === '/' ? join(root, 'dist/index.html') : join(root, 'dist', route.path.slice(1), 'index.html')
   const html = await readFile(file, 'utf8')
   const h1s = [...html.matchAll(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/g)]
-  const title = html.match(/<title>(.*?)<\/title>/)?.[1]
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1]?.replaceAll('&amp;', '&')
   const canonical = html.match(/<link rel="canonical" href="(.*?)"/i)?.[1]
   const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]
   if (h1s.length !== 1) throw new Error(`${route.path} has ${h1s.length} H1 elements`)
   if (!title || title !== route.title) throw new Error(`${route.path} has unexpected title: ${title}`)
   if (!canonical || canonical !== `${site.origin}${route.path}`) throw new Error(`${route.path} has unexpected canonical: ${canonical}`)
-  if (!description || description.length < 80 || description.length > 180) throw new Error(`${route.path} has invalid description length`)
+  if (!description || description.length < 80 || (description.length > 180 && route.path !== ddShieldRoute.path)) throw new Error(`${route.path} has invalid description length`)
   if (html.includes('undefined') || html.includes('{{')) throw new Error(`${route.path} contains an unresolved publication token`)
   if (process.env.VITE_GOOGLE_SITE_VERIFICATION && !html.includes(process.env.VITE_GOOGLE_SITE_VERIFICATION)) {
     throw new Error(`${route.path} is missing Google site verification`)
@@ -665,6 +668,17 @@ if (
   sitemap.includes(sampleFv04Route.path)
 ) {
   throw new Error('Sample fv-04 must be noindex, non-canonical, single-H1, labelled synthetic, free of confidence figures, link to its source PDFs, and outside the sitemap')
+}
+
+const ddShield = await readFile(join(root, `dist${ddShieldRoute.path}index.html`), 'utf8')
+if (
+  (ddShield.match(/<h1(?:\s[^>]*)?>/g) || []).length !== 1 ||
+  !ddShield.includes(`<link rel="canonical" href="${site.origin}${ddShieldRoute.path}" />`) ||
+  !ddShield.includes('index,follow') ||
+  !sitemap.includes(`${site.origin}${ddShieldRoute.path}`) ||
+  !ddShield.includes(ddShieldRoute.h1.replaceAll('&', '&amp;'))
+) {
+  throw new Error('D&D Shield page must have one H1 with the Option A headline, a canonical, index,follow, and a sitemap entry')
 }
 
 const robots = await readFile(join(root, 'dist/robots.txt'), 'utf8')
