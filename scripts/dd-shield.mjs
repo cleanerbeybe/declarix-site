@@ -10,7 +10,6 @@ const esc = (v) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
 
 const eyebrow = 'FOR INDEPENDENT UK SEA FREIGHT FORWARDERS & NVOCCS'
 const primaryCta = 'Get a Free 48-Hour Check on 3 UK D&D Bills'
-const secondaryCta = 'Calculate Felixstowe / UK Quay Rent Exposure'
 const trust = 'Keep 100% of any carrier overcharge we find · Zero IT project · Works alongside Sequoia, Descartes, and CargoWise.'
 
 const problem = {
@@ -46,9 +45,6 @@ const complianceNote =
 const primaryOfferLead = 'Free 48-Hour Forensic Check on 3 Recent UK D&D or Quay-Rent Invoices'
 const primaryOfferRest = ' — send 3 recent Maersk, MSC, CMA CGM, or Felixstowe bills + your contracted free days (client name blanked out if preferred) → get back the full Day-by-Day Ledger audit + ready-to-submit MyFinance / carrier dispute pack. '
 const primaryOfferKeep = 'Keep 100% of any overcharge found.'
-const founding1 = 'Join 1 of 3–5 Conditional Free Founding UK Forwarder slots: 14 days · 25 Free Customs Credits + 10 Free D&D Shield Audits/Watched Boxes (£0 cash)'
-const founding2 = 'Founding Forwarder Bundle (£499/mo)'
-const founding3 = ' or unified credit tiers (£295 / £1,450 / £2,750/mo, upfront monthly via written quote, cancel anytime).'
 
 export function renderDdShield(site, { navHtml, webmasterHtml }) {
   const canonical = `${site.origin}${ddShieldRoute.path}`
@@ -89,10 +85,8 @@ export function renderDdShield(site, { navHtml, webmasterHtml }) {
       .dd-card{border:2px solid #16313d;background:#fff;padding:16px}
       .dd-card p{margin:0 0 8px;line-height:1.55}
       .dd p{line-height:1.6}
-      .pending-owner{outline:2px dashed #d99a1b;outline-offset:3px;display:block;margin:12px 0;padding:2px;max-width:100%}
-      .pending-owner .pending-tag{display:block;width:max-content;max-width:100%;margin:0 0 4px;padding:1px 6px;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#6b4300;background:#fde9b8}
-      .dd-btn.pending-owner{display:inline-flex;margin:0}
       .dd-note{border-left:4px solid #16313d;padding:8px 16px;background:#eef2f4}
+      .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     </style>
   </head>
   <body>
@@ -110,7 +104,6 @@ export function renderDdShield(site, { navHtml, webmasterHtml }) {
           <p class="dd-sub">${esc(ddShieldRoute.description)}</p>
           <div class="dd-cta">
             <a class="dd-btn" href="${book}">${esc(primaryCta)}</a>
-            <a class="dd-btn alt pending-owner" href="#exposure" data-pending-approval="PE-217" data-pending-route="TBC"><span class="pending-tag">ROUTE PENDING</span>${esc(secondaryCta)}</a>
           </div>
           <p class="dd-trust">${esc(trust)}</p>
         </section>
@@ -131,12 +124,9 @@ export function renderDdShield(site, { navHtml, webmasterHtml }) {
           <p class="dd-note">${esc(complianceNote)}</p>
         </section>
         <section id="offer" aria-labelledby="offer-h">
-          <div class="pending-owner" data-pending-approval="PE-217"><span class="pending-tag">PENDING OWNER WORDS</span><h2 id="offer-h">Zero-risk entry offer</h2></div>
+          <h2 id="offer-h" class="sr-only">Get a Free 48-Hour Check on 3 UK D&amp;D Bills</h2>
           <p><strong>${esc(primaryOfferLead)}</strong>${esc(primaryOfferRest)}<strong>${esc(primaryOfferKeep)}</strong></p>
-          <div class="pending-owner" data-pending-approval="PE-217">
-            <span class="pending-tag">PENDING OWNER WORDS</span>
-            <p>${esc(founding1)} → post-pilot <strong>${esc(founding2)}</strong>${esc(founding3)}</p>
-          </div>
+          <div class="dd-cta"><a class="dd-btn" href="${book}">${esc(primaryCta)}</a></div>
         </section>
       </main>
       <footer class="footer"><span>${site.company.toUpperCase()} · COMPANY ${site.companyNumber}</span><nav><a href="/privacy/">PRIVACY</a><a href="/security/">SECURITY</a><a href="/terms/">TERMS</a></nav></footer>

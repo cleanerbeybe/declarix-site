@@ -1,4 +1,4 @@
-import { access, readFile } from 'node:fs/promises'
+import { access, readFile, readdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Script } from 'node:vm'
@@ -710,5 +710,19 @@ for (const filename of ['llms.txt', 'llms-full.txt']) {
 
 const indexNowKey = (await readFile(join(root, 'dist/indexnow.txt'), 'utf8')).trim()
 if (!/^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) throw new Error('IndexNow key is invalid')
+
+// PE-217 ship guard: no pending-approval markers may render on /, /dd-shield/ or /sample/fv-04/ (homepage is React, so scan the built bundles too)
+{
+  const pendingMarkers = ['PENDING OWNER WORDS', 'ROUTE PENDING', 'OWNER WORDS:', 'data-pending-approval', 'data-pending-route', 'pending-owner']
+  const shipFiles = ['dist/index.html', `dist${ddShieldRoute.path}index.html`, `dist${sampleFv04Route.path}index.html`]
+  const assetNames = (await readdir(join(root, 'dist/assets'))).filter((name) => /\.(js|css)$/.test(name))
+  for (const name of assetNames) shipFiles.push(`dist/assets/${name}`)
+  for (const file of shipFiles) {
+    const text = await readFile(join(root, file), 'utf8')
+    for (const marker of pendingMarkers) {
+      if (text.includes(marker)) throw new Error(`${file} contains pending marker "${marker}"`)
+    }
+  }
+}
 
 console.log(`Verified ${expected.length} indexable routes, one conversion receipt, one real 404, and owner-approved offer manifest ${site.claimsVersion}`)

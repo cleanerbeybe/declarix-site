@@ -98,8 +98,6 @@ export function renderSampleFv04(site, { navHtml, webmasterHtml }) {
       .sample{max-width:1200px;margin:0 auto;padding:24px 16px;overflow-wrap:anywhere}
       .sample-label{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
       .sample-label span{padding:4px 10px;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;background:#16313d;color:#fff}
-      .pending-owner{outline:2px dashed #d99a1b;outline-offset:3px;display:block;margin:12px 0;padding:2px}
-      .pending-owner .pending-tag{display:block;width:max-content;max-width:100%;margin:0 0 4px;padding:1px 6px;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#6b4300;background:#fde9b8}
       .trace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:16px}
       .thread{position:sticky;top:16px;border:2px solid #16313d;background:#fff;padding:16px}
       .thread-kicker{margin:0;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:#5a6b73}
@@ -159,7 +157,6 @@ export function renderSampleFv04(site, { navHtml, webmasterHtml }) {
       <main class="sample" id="sample-fv04">
         <p class="sample-label"><span>SYNTHETIC SAMPLE DATA</span><span>Job SYNTH-FV04</span></p>
         <h1>${esc(sampleFv04Route.h1)}</h1>
-        <p class="pending-owner" data-pending-approval="P1-3"><span class="pending-tag">PENDING OWNER WORDS</span>[OWNER WORDS: one-line explainer for this sample]</p>
         <div class="trace">
           <div class="fields-wrap">
             <h2 id="fields-h">Fields</h2>

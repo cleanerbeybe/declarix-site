@@ -67,19 +67,15 @@ function Button({
   tone = 'primary',
   onClick,
   className = '',
-  'data-pending-approval': pendingApproval,
-  'data-pending-route': pendingRoute,
 }: {
   href: string
   children: ReactNode
   tone?: ButtonTone
   onClick?: () => void
   className?: string
-  'data-pending-approval'?: string
-  'data-pending-route'?: string
 }) {
   return (
-    <a className={`btn btn-${tone} ${className}`} href={href} onClick={onClick} data-pending-approval={pendingApproval} data-pending-route={pendingRoute}>
+    <a className={`btn btn-${tone} ${className}`} href={href} onClick={onClick}>
       {children}
     </a>
   )
@@ -461,17 +457,6 @@ function Hero({ source }: { source: string }) {
           </Button>
           <Button href="#book" onClick={() => track('cta_book_click', { source })}>
             Book a 15-Min Live Pack & Margin Call
-          </Button>
-          <Button
-            href="#free-tools"
-            tone="secondary"
-            className="pending-owner"
-            data-pending-approval="PE-217"
-            data-pending-route="/tools/customs-broker-margin-calculator/"
-            onClick={() => track('cta_margin_test_click', { source })}
-          >
-            <span className="pending-tag">ROUTE PENDING</span>
-            Run the 3-Min H1 Margin Stress Test (Free)
           </Button>
         </div>
         <p className="trust-micro reveal">
@@ -1079,35 +1064,6 @@ function SolveSection() {
   )
 }
 
-function FreeToolsSection() {
-  const tools = [
-    ['3-Min Underwater H1 Margin Stress Test', '/tools/customs-broker-margin-calculator'],
-    ['30-Sec UK CDS DE 4/9 (AP/AQ) & 9WKS Worksheet Calculator', '/tools/cds-de-4-9-calculator'],
-    ['60-Sec BSI PAS 41201:2026 & 1–10 HMRC Audit Scale', '/tools/pas-41201-readiness-check'],
-    ['Free GB EORI Checker', '/tools/uk-eori-checker'],
-  ]
-  return (
-    <section className="box" id="free-tools" aria-labelledby="free-tools-title">
-      <div className="box-inner">
-        <div className="section-title reveal">
-          <h2 id="free-tools-title">Try our free UK customs tools first — zero client files, zero login</h2>
-        </div>
-        <div className="credit-cards">
-          {tools.map(([name, route]) => (
-            <article className="start-card pending-owner" data-pending-approval="PE-217" data-pending-route={route} key={name}>
-              <span className="pending-tag">ROUTE PENDING</span>
-              <p><strong>{name}</strong></p>
-            </article>
-          ))}
-          <article className="start-card">
-            <p><strong><a href="/sample/fv-04/">fv-04 synthetic sample walkthrough</a></strong></p>
-          </article>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function DdShieldLinkSection() {
   return (
     <section className="box" id="dd-shield-link" aria-labelledby="dd-shield-link-title">
@@ -1137,10 +1093,6 @@ function FoundingPilotSection() {
           £0. If it beats both marks, the pilot is capped at £500 total — and 100% credited into
           Month 1 if you continue.
         </p>
-        <div className="pending-owner" data-pending-approval="PE-217">
-          <span className="pending-tag">PENDING OWNER WORDS</span>
-          <p><strong>First 3–5 Founding UK Desks: 14 Days + 25 Free Credits (£0 Cash)</strong> — conditional on running ≥10 real H1 packs, two 10-minute feedback calls, and an honest quote + 2 peer intros if Declarix beats ≥40% clerk prep-time cut with full source-line trace.</p>
-        </div>
       </div>
     </section>
   )
@@ -1165,7 +1117,7 @@ function TwoTierCtaSection({ source }: { source: string }) {
           </article>
           <article className="start-card">
             <span>TIER 2</span>
-            <span className="pending-owner" data-pending-approval="PE-217"><span className="pending-tag">PENDING OWNER WORDS</span>48-hour redacted pack</span>
+            <span>48-hour redacted pack</span>
             <p>
               <strong>
                 Send 1 already-cleared, redacted UK import PDF pack for a free 48-hour benchmark.
@@ -1187,9 +1139,9 @@ function TwoTierCtaSection({ source }: { source: string }) {
 
 function CreditPricingSection() {
   const tiers = [
-    { name: 'Founding Desk', price: '£295', credits: '100 credits; extra £2.75', perPack: '£2.95/pack' },
-    { name: 'Founding Team', price: '£1,450', credits: '750 credits; extra £1.75', perPack: '£1.93/pack' },
-    { name: 'Founding Scale', price: '£2,750', credits: '2,000 credits; extra £1.25', perPack: '£1.38/pack' },
+    { name: 'Founding Desk', price: '£295', credits: '100 credits; extra £2.75' },
+    { name: 'Founding Team', price: '£1,450', credits: '750 credits; extra £1.75' },
+    { name: 'Founding Scale', price: '£2,750', credits: '2,000 credits; extra £1.25' },
   ]
   return (
     <section className="box" id="credit-pricing" aria-labelledby="credit-pricing-title">
@@ -1207,10 +1159,6 @@ function CreditPricingSection() {
               <span>{t.name.toUpperCase()}</span>
               <strong className="credit-price">{t.price} <small>/ month</small></strong>
               <p className="mono-note">{t.credits}</p>
-              <p className="mono-note pending-owner" data-pending-approval="PE-217">
-                <span className="pending-tag">PENDING OWNER WORDS</span>
-                {t.perPack}
-              </p>
             </article>
           ))}
         </div>
@@ -1982,7 +1930,6 @@ function HomePage() {
         <AssemblyScene source={source} />
         <DeskMathSection source={source} />
         <WorkedMarginSection source={source} />
-        <FreeToolsSection />
         <DdShieldLinkSection />
         <AnyFile source={source} />
         <SystemSection />
