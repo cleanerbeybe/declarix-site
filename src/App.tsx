@@ -32,7 +32,7 @@ function getStoredSource() {
 }
 
 function buildMailto(src: string) {
-  const subject = encodeURIComponent(`20-minute numbers call — [your company] — via DCLRX-H1/${src}`)
+  const subject = encodeURIComponent(`15-Min Live Pack & Margin Call — [your company] — via DCLRX-H1/${src}`)
   const body = encodeURIComponent(
     'Our customs system: [Sequoia / Descartes / other]\nDeclarations per week, roughly: [ ]\nMinutes per declaration today: [ ]\nLoaded clerk cost, roughly: [ ]\nBest contact: [ ]',
   )
@@ -224,7 +224,7 @@ function Header({
         </div>
         <div className="header-cell header-slots">
           <span>FIRST STEP</span>
-          <strong>20-MIN NUMBERS CALL</strong>
+          <strong>15-MIN LIVE PACK &amp; MARGIN CALL</strong>
         </div>
         <nav className="header-nav" aria-label="Page sections">
           <a href="#job">THE 3×</a>
@@ -233,7 +233,7 @@ function Header({
           <a href="#security">SECURITY</a>
         </nav>
         <Button href="#book" className="header-cta" onClick={() => track('cta_book_click', { source })}>
-          <span className="full-label">Book the 20-minute numbers call</span>
+          <span className="full-label">Book a 15-Min Live Pack & Margin Call</span>
           <span className="short-label">Book the call</span>
         </Button>
       </header>
@@ -675,7 +675,7 @@ function AssemblyScene({ source }: { source: string }) {
             See the desk economics
           </Button>
           <Button href="#book" onClick={() => track('cta_book_click', { source })}>
-            Book the 20-minute numbers call
+            Book a 15-Min Live Pack & Margin Call
           </Button>
         </div>
         <p className="mono-note">THE PRODUCT OUTPUT ABOVE IS A WORKED EXAMPLE. YOUR CLERK STILL CHECKS AND APPROVES.</p>
@@ -697,7 +697,7 @@ function AnyFile({ source }: { source: string }) {
           </p>
           <h3>Bring the workflow that eats the morning.</h3>
           <a className="text-link" href="#book" onClick={() => track('cta_book_click', { source })}>
-            map it on the 20-minute call →
+            map it on the 15-minute live pack and margin call →
           </a>
         </div>
         <div className="specimen-marquee" aria-label="Example customer files">
@@ -1104,15 +1104,15 @@ function TwoTierCtaSection({ source }: { source: string }) {
       <div className="box-inner">
         <h2 className="sr-only" id="two-tier-title">Two ways to start</h2>
         <p className="two-tier-lead">
-          Start with a 20-minute numbers call or send 1 already-cleared, redacted UK import PDF pack
+          Start with a 15-minute live pack and margin call or send 1 already-cleared, redacted UK import PDF pack
           for a free 48-hour benchmark.
         </p>
         <div className="start-cards">
           <article className="start-card primary-card">
             <span>TIER 1</span>
-            <p><strong>Book the 20-minute numbers call</strong></p>
+            <p><strong>Book a 15-Min Live Pack & Margin Call</strong></p>
             <Button href="#book" onClick={() => track('cta_book_click', { source })}>
-              Book the 20-minute numbers call
+              Book a 15-Min Live Pack & Margin Call
             </Button>
           </article>
           <article className="start-card">
@@ -1367,7 +1367,7 @@ function BookSection({
   return (
     <section className="box book-box" id="book" aria-labelledby="book-title">
       <div className="box-inner">
-        <SectionTitle box="BOX 9" title="20 minutes. Three answers. No pitch deck required." />
+        <SectionTitle box="BOX 9" title="15 minutes. Three answers. No pitch deck required." />
         <div className="start-cards">
           <article className="start-card">
             <span>BRING FOUR NUMBERS</span>
@@ -1455,7 +1455,7 @@ function MobileCta({ source }: { source: string }) {
   return (
     <div className={`mobile-cta ${visible && !hiddenForBook ? 'is-visible' : ''}`}>
       <Button href="#book" onClick={() => track('cta_book_click', { source })}>
-        Book the 20-minute call
+        Book a 15-Min Live Pack & Margin Call
       </Button>
     </div>
   )

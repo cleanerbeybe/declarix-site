@@ -647,7 +647,7 @@ export function PaperWorld({ source }: { source: string }) {
                   tabIndex={-1}
                   onClick={() => track('cta_book_click', { source })}
                 >
-                  Book the 20-minute numbers call
+                  Book a 15-Min Live Pack & Margin Call
                 </a>
               </div>
             </aside>
@@ -700,7 +700,7 @@ export function PaperWorld({ source }: { source: string }) {
                         href="#book"
                         onClick={() => track('cta_book_click', { source })}
                       >
-                        Book the 20-minute numbers call
+                        Book a 15-Min Live Pack & Margin Call
                       </a>
                     </div>
                   ) : null}
@@ -727,7 +727,7 @@ export function PaperWorld({ source }: { source: string }) {
               href="#book"
               onClick={() => track('cta_book_click', { source })}
             >
-              Book the 20-minute numbers call
+              Book a 15-Min Live Pack & Margin Call
             </a>
           </div>
         </div>
