@@ -50,7 +50,7 @@ export const calculators = [
       {
         question: 'Does this calculation include the price of Declarix?',
         answer:
-          'No. The calculator does not invent or assume a Declarix rate. The 20-minute numbers call replaces the model inputs with your desk data and tests the commercial case including the proposed per-entry rate.',
+          'No. The calculator does not invent or assume a Declarix rate. The 15-minute live pack and margin call replaces the model inputs with your desk data and tests the commercial case including the proposed per-entry rate.',
       },
     ],
   },
@@ -438,8 +438,8 @@ export function renderCalculator(calculator, site, { navHtml, webmasterHtml, pos
         </section>
 
         <section class="calculator-cta">
-          <div><span class="section-label">20-MINUTE NUMBERS CALL</span><h2>Now test the model against the real workflow.</h2><p>Bring weekly volume, current minutes, loaded clerk cost, document mix, and the system your team files through. Leave with a buyer-specific model, integration route, and recommended first workflow.</p></div>
-          <a class="button" id="calculator-booking" href="/?src=tool_customs_declaration_cost_calculator#book">BOOK THE 20-MINUTE NUMBERS CALL</a>
+          <div><span class="section-label">15-MIN LIVE PACK &amp; MARGIN CALL</span><h2>Now test the model against the real workflow.</h2><p>Bring weekly volume, current minutes, loaded clerk cost, document mix, and the system your team files through. Leave with a buyer-specific model, integration route, and recommended first workflow.</p></div>
+          <a class="button" id="calculator-booking" href="/?src=tool_customs_declaration_cost_calculator#book">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
         </section>
 
         <section class="faq-register" aria-labelledby="faq-heading">

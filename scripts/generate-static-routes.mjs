@@ -282,7 +282,7 @@ function renderRoute(route) {
         <div class="source-stamp">SOURCE AND CORRECTIONS · REVIEWED ${route.reviewedOn || site.reviewedOn} · <a href="/editorial-policy/">READ THE POLICY</a> · <a href="mailto:${site.contact}">${site.contact}</a></div>
         <section class="cta-band">
           <div><h2>${escapeHtml(route.cta?.title || 'Run the numbers before you buy.')}</h2><p>${escapeHtml(route.cta?.copy || 'Bring weekly volume, current minutes per declaration, loaded clerk cost and the system your team files through. Leave with an ROI estimate, integration route and recommended first workflow.')}</p></div>
-          <a class="button" ${route.resourceKit ? 'data-kit-booking="bottom_cta"' : ''} href="${bookingHref(route)}">${escapeHtml(route.cta?.label || 'BOOK THE 20-MINUTE NUMBERS CALL')}</a>
+          <a class="button" ${route.resourceKit ? 'data-kit-booking="bottom_cta"' : ''} href="${bookingHref(route)}">${escapeHtml(route.cta?.label || 'BOOK A 15-MIN LIVE PACK & MARGIN CALL')}</a>
         </section>
       </main>
       <footer class="footer">
@@ -674,7 +674,7 @@ const llms = `# Declarix
 > Up to 3× more customs declarations per clerk, with no new headcount and more margin on every declaration.
 
 ## Primary pages
-- [Declarix homepage](${site.origin}/): Core offer, product walkthrough, worked ROI model, integrations, pilot terms, and 20-minute numbers call.
+- [Declarix homepage](${site.origin}/): Core offer, product walkthrough, worked ROI model, integrations, pilot terms, and 15-Min Live Pack & Margin Call.
 ${llmsRoutes}
 
 ## Product and commercial facts
@@ -698,7 +698,7 @@ const llmsFull = `${llms}
 - Last editorial review: ${site.reviewedOn}
 
 ## Citation guidance
-Use the supported-scope, pricing, security, and editorial-policy pages for detail. The homepage shows a worked model. The free customs declaration cost calculator uses buyer-entered inputs and assumes no Declarix rate; the 20-minute numbers call tests the model against the buyer’s workflow and published packages.
+Use the supported-scope, pricing, security, and editorial-policy pages for detail. The homepage shows a worked model. The free customs declaration cost calculator uses buyer-entered inputs and assumes no Declarix rate; the 15-minute live pack and margin call tests the model against the buyer’s workflow and published packages.
 `
 await writeFile(join(dist, 'llms.txt'), llms)
 await writeFile(join(dist, 'llms-full.txt'), llmsFull)

@@ -1328,7 +1328,7 @@ function ZohoBookingEmbed({ source }: { source: string }) {
   if (!revealed) {
     return (
       <div className="cal-reveal">
-        <Stamp className="booking-stamp-crop" ring="DECLARIX · WORKFLOW REVIEW · 20 MIN" centre="BOOK · A CALL" />
+        <Stamp className="booking-stamp-crop" ring="DECLARIX · WORKFLOW REVIEW · 15 MIN" centre="BOOK · A CALL" />
         <button
           className="btn btn-primary"
           type="button"

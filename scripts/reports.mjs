@@ -478,7 +478,7 @@ export function renderReport(report, site, options) {
         <div class="source-stamp">AGGREGATE PUBLICATION · SNAPSHOT ${report.snapshotOn} · REVIEWED ${report.reviewedOn} · <a href="/editorial-policy/">SOURCES &amp; CORRECTIONS</a> · <a href="mailto:${site.contact}">${site.contact}</a></div>
         <section class="cta-band report-cta">
           <div><h2>Now test the signal against your desk.</h2><p>Bring weekly volume, current minutes per declaration, loaded clerk cost, document mix, and the system your team files through. Leave with a buyer-specific model and a sensible first workflow.</p></div>
-          <a class="button" data-report-booking="bottom_cta" href="${bookingHref(report, 'bottom_cta')}">BOOK THE 20-MINUTE NUMBERS CALL</a>
+          <a class="button" data-report-booking="bottom_cta" href="${bookingHref(report, 'bottom_cta')}">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
         </section>
       </main>
       <footer class="footer">

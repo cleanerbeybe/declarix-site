@@ -424,7 +424,7 @@ export function renderEoriChecker(checker, site, { apiOrigin, navHtml, webmaster
       <header class="masthead">
         <a class="wordmark" href="/">DECLARIX</a>
         <div class="masthead-cell"><span>REGISTRY SOURCE</span><strong>HMRC · V1.0 BETA</strong></div>
-        <a class="masthead-cta" data-eori-booking="masthead" href="/?src=tool_gb_eori_checker#book">BOOK THE 20-MINUTE NUMBERS CALL</a>
+        <a class="masthead-cta" data-eori-booking="masthead" href="/?src=tool_gb_eori_checker#book">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
       </header>
       <nav class="route-nav" aria-label="Primary">${navHtml}</nav>
       <div class="breadcrumbs"><a href="/">HOME</a> → FREE TOOLS → GB EORI CHECKER</div>
@@ -490,7 +490,7 @@ export function renderEoriChecker(checker, site, { apiOrigin, navHtml, webmaster
           <div class="eori-result-actions" id="eori-result-actions" hidden>
             <div><span>NEXT JOB</span><h3>Got the party identifier. Now check the declaration handoff.</h3></div>
             <a class="eori-secondary-action" data-eori-pack="result" href="/tools/customs-document-pack-check/">RUN THE FREE PACK CHECK</a>
-            <a class="button" data-eori-booking="result" href="/?src=tool_gb_eori_checker_result#book">MAP THE FIRST WORKFLOW IN 20 MINUTES</a>
+            <a class="button" data-eori-booking="result" href="/?src=tool_gb_eori_checker_result#book">MAP THE FIRST WORKFLOW IN 15 MINUTES</a>
           </div>
         </section>
         <p class="visually-hidden" id="eori-status" aria-live="polite"></p>
@@ -501,7 +501,7 @@ export function renderEoriChecker(checker, site, { apiOrigin, navHtml, webmaster
             <article><span>01 · REGISTRY</span><h3>Valid means HMRC confirmed it.</h3><p>The valid or not-confirmed answer comes from HMRC. Matching the expected letters and digits alone never creates a valid result.</p></article>
             <article><span>02 · PUBLIC DETAILS</span><h3>No name does not cancel a valid result.</h3><p>HMRC supplies trader details only when the holder has chosen to publish them. The validity answer stands separately.</p></article>
             <article><span>03 · FRESHNESS</span><h3>Use the timestamp.</h3><p>Every completed registry result shows the Declarix check time and the HMRC processing time when supplied.</p></article>
-            <article><span>04 · NEXT WORKFLOW</span><h3>Move from identifier to usable pack.</h3><p>Use the free pack checker to organise the evidence handoff, or bring the first workflow and desk numbers to the 20-minute call.</p></article>
+            <article><span>04 · NEXT WORKFLOW</span><h3>Move from identifier to usable pack.</h3><p>Use the free pack checker to organise the evidence handoff, or bring the first workflow and desk numbers to the 15-minute live pack and margin call.</p></article>
           </div>
         </section>
 
@@ -521,7 +521,7 @@ export function renderEoriChecker(checker, site, { apiOrigin, navHtml, webmaster
         ${renderSources(checker)}
         <section class="cta-band eori-bottom-cta">
           <div><h2>Turn the first declaration workflow into numbers.</h2><p>Bring weekly volume, current minutes, clerk cost and customs system. Leave with the ROI range, integration route and best first workflow.</p></div>
-          <a class="button" data-eori-booking="bottom" href="/?src=tool_gb_eori_checker_bottom#book">BOOK THE 20-MINUTE NUMBERS CALL</a>
+          <a class="button" data-eori-booking="bottom" href="/?src=tool_gb_eori_checker_bottom#book">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
         </section>
         <div class="source-stamp">FREE GB EORI TOOL · HMRC API V1.0 BETA · REVIEWED ${checker.reviewedOn} · <a href="/editorial-policy/">SOURCES AND CORRECTIONS</a> · <a href="mailto:${site.contact}">${site.contact}</a></div>
       </main>

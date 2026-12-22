@@ -399,7 +399,7 @@ export function renderTool(tool, site, { navHtml, webmasterHtml, posthogKey, pos
       <header class="masthead">
         <a class="wordmark" href="/">DECLARIX</a>
         <div class="masthead-cell"><span>WORKPAPER</span><strong>FREE · PRIVATE</strong></div>
-        <a class="masthead-cta" href="/?src=tool_customs_document_pack_check#book">BOOK THE 20-MINUTE NUMBERS CALL</a>
+        <a class="masthead-cta" href="/?src=tool_customs_document_pack_check#book">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
       </header>
       <nav class="route-nav" aria-label="Primary">${navHtml}</nav>
       <div class="breadcrumbs"><a href="/">HOME</a> → FREE TOOLS → CUSTOMS DOCUMENT PACK CHECK</div>
@@ -458,7 +458,7 @@ export function renderTool(tool, site, { navHtml, webmasterHtml, posthogKey, pos
               <button class="secondary-button" id="copy-unmapped" type="button">COPY ACTION PLAN</button>
               <button class="secondary-button" id="print-workpaper" type="button">PRINT / SAVE WORKPAPER</button>
               <button class="secondary-button" id="share-workpaper" type="button">SHARE THE CHECKER</button>
-              <a class="button" id="tool-booking" href="/?src=tool_customs_document_pack_check#book">TURN THIS INTO A 20-MINUTE WORKFLOW PLAN</a>
+              <a class="button" id="tool-booking" href="/?src=tool_customs_document_pack_check#book">TURN THIS INTO A 15-MINUTE WORKFLOW PLAN</a>
             </div>
           </div>
         </section>
@@ -466,7 +466,7 @@ export function renderTool(tool, site, { navHtml, webmasterHtml, posthogKey, pos
 
         <section class="boundary-grid">
           <article><span class="section-label">USE IT ON THE DESK</span><h2>Make ownership visible before work stalls.</h2><p>Use the ordered list at intake, before preparation, or in a process review. Copy it into a job note, print it for a stand-up, or share the checker with the person sending the next pack.</p></article>
-          <article><span class="section-label">USE IT ON THE CALL</span><h2>Find the recurring handoff cost.</h2><p>Bring the top open actions, weekly declaration volume, minutes per declaration, and current customs system. The 20-minute numbers call maps where better document intake can return clerk time.</p></article>
+          <article><span class="section-label">USE IT ON THE CALL</span><h2>Find the recurring handoff cost.</h2><p>Bring the top open actions, weekly declaration volume, minutes per declaration, and current customs system. The 15-minute live pack and margin call maps where better document intake can return clerk time.</p></article>
         </section>
         ${renderSources(tool)}
         <div class="source-stamp">FREE TOOL · VERSION ${escapeHtml(tool.version)} · REVIEWED ${site.reviewedOn} · <a href="/editorial-policy/">SOURCES AND CORRECTIONS</a> · <a href="mailto:${site.contact}">${site.contact}</a></div>

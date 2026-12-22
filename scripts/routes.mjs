@@ -5,7 +5,7 @@ export const site = {
   contact: 'pack@getdeclarix.com',
   booking: 'https://declarixlimited.zohobookings.eu/#/declarixlimited',
   reviewedOn: '2026-07-17',
-  claimsVersion: '3.1.0',
+  claimsVersion: '3.2.0',
 }
 
 export const routes = [
@@ -174,7 +174,7 @@ export const routes = [
       },
       {
         label: '04 · FIT CHECK',
-        title: 'The 20-minute call locates the value.',
+        title: 'The 15-minute live pack and margin call locates the value.',
         list: [
           'Estimate annual ROI from your volume, current minutes and loaded clerk cost.',
           'Map the Sequoia, Descartes or customer-integration route.',
@@ -318,7 +318,7 @@ export const routes = [
         label: '06 · COMMERCIAL FIT',
         title: 'Run the desk economics.',
         paragraphs: [
-          'The 20-minute numbers call uses your weekly volume, current minutes and loaded clerk cost to estimate annual ROI. It also maps the integration route and chooses the best first declaration workflow.',
+          'The 15-minute live pack and margin call uses your weekly volume, current minutes and loaded clerk cost to estimate annual ROI. It also maps the integration route and chooses the best first declaration workflow.',
         ],
       },
     ],
@@ -389,7 +389,7 @@ export const routes = [
       'Declarix is a UK company turning customs paperwork into CDS-ready entry packs for Sequoia, Descartes and customer integrations. Clerks keep the judgment; the manual build goes away.',
     stamp: 'UK BUILT\nDESK FIRST',
     limitations:
-      'The up-to-3× outcome depends on document mix and review time. The 20-minute numbers call replaces worked assumptions with the buyer’s real desk economics.',
+      'The up-to-3× outcome depends on document mix and review time. The 15-minute live pack and margin call replaces worked assumptions with the buyer’s real desk economics.',
     sections: [
       {
         label: '01 · COMPANY',
@@ -421,7 +421,7 @@ export const routes = [
         label: '04 · EVIDENCE',
         title: 'The commercial claim is testable.',
         paragraphs: [
-          'The offer is simple: up to three times more declarations per clerk, no new headcount and more margin on each declaration. The 20-minute numbers call estimates the buyer’s ROI; one real-job pilot tests the workflow before a wider commitment.',
+          'The offer is simple: up to three times more declarations per clerk, no new headcount and more margin on each declaration. The 15-minute live pack and margin call estimates the buyer’s ROI; one real-job pilot tests the workflow before a wider commitment.',
         ],
       },
     ],
@@ -584,7 +584,7 @@ export const routes = [
         label: '04 · COMPATIBILITY',
         title: 'Ask what “integrates” means.',
         paragraphs: [
-          'Declarix supports CDS-ready exports for Sequoia, Descartes e-Customs and customer integrations. The 20-minute call maps which route fits the buyer’s current workflow, including how the clerk receives, checks and hands off the entry data.',
+          'Declarix supports CDS-ready exports for Sequoia, Descartes e-Customs and customer integrations. The 15-minute live pack and margin call maps which route fits the buyer’s current workflow, including how the clerk receives, checks and hands off the entry data.',
           'The pilot then runs the agreed route on one real-shaped job so the desk can see the fields, evidence, conflicts and handoff together before committing to wider volume.',
         ],
       },
@@ -734,8 +734,8 @@ export const routes = [
     cta: {
       title: 'Turn the evidence work into a better customs desk.',
       copy:
-        'If mapping the response exposes repeated document chasing, manual re-keying, or senior-clerk bottlenecks, bring the workflow and your weekly volume to the 20-minute numbers call.',
-      label: 'BOOK THE 20-MINUTE WORKFLOW CALL',
+        'If mapping the response exposes repeated document chasing, manual re-keying, or senior-clerk bottlenecks, bring the workflow and your weekly volume to the 15-minute live pack and margin call.',
+      label: 'BOOK A 15-MIN LIVE PACK & MARGIN CALL',
     },
     sources: [
       {

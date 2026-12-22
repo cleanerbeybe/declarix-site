@@ -16,7 +16,12 @@ import { tools } from './tools.mjs'
 import { calculateValueDutyScenario, valueDutyWorkpapers } from './value-duty-workpapers.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const contract = JSON.parse(await readFile(join(root, 'contracts/public-claims.v3.1.0.json'), 'utf8'))
+const contract = JSON.parse(await readFile(join(root, 'contracts/public-claims.v3.2.0.json'), 'utf8'))
+// A draft manifest must never ship as owner-approved. Set status to "approved" only on the owner's yes.
+const draftManifest = contract.status !== undefined && contract.status !== 'approved'
+if (draftManifest && process.env.DECLARIX_ALLOW_DRAFT_MANIFEST !== '1') {
+  throw new Error(`Claims manifest ${contract.manifest_version} is ${contract.status}: not owner-approved, build blocked`)
+}
 const publicEori = resolvePublicEoriReleaseConfig()
 
 if (contract.manifest_version !== site.claimsVersion) {
@@ -448,7 +453,7 @@ for (const route of expected) {
       "sessionStorage.getItem(key)",
       "config.posthogHost + '/capture/'",
       'PRIMARY SOURCE REGISTER',
-      'BOOK THE 20-MINUTE NUMBERS CALL',
+      'BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL',
     ]) {
       if (!html.toLowerCase().includes(phrase.toLowerCase())) {
         throw new Error(`${route.path} is missing authority contract: ${phrase}`)
@@ -725,4 +730,4 @@ if (!/^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) throw new Error('IndexNow key is
   }
 }
 
-console.log(`Verified ${expected.length} indexable routes, one conversion receipt, one real 404, and owner-approved offer manifest ${site.claimsVersion}`)
+console.log(`Verified ${expected.length} indexable routes, one conversion receipt, one real 404, and ${draftManifest ? 'DRAFT (not owner-approved) offer manifest' : 'owner-approved offer manifest'} ${site.claimsVersion}`)
