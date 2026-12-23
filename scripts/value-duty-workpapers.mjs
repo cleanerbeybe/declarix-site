@@ -425,7 +425,7 @@ export function renderValueDutyWorkpaper(workpaper, site, { navHtml, webmasterHt
       <header class="masthead">
         <a class="wordmark" href="/">DECLARIX</a>
         <div class="masthead-cell"><span>WORKPAPER</span><strong>FREE · PRIVATE</strong></div>
-        <a class="masthead-cta" href="/?src=tool_customs_value_duty_vat#book">BOOK THE NUMBERS CALL</a>
+        <a class="masthead-cta" href="/?src=tool_customs_value_duty_vat#book">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
       </header>
       <nav class="route-nav" aria-label="Primary">${navHtml}</nav>
       <div class="breadcrumbs"><a href="/">HOME</a> → FREE TOOLS → CUSTOMS VALUE + DUTY</div>

@@ -315,7 +315,7 @@ export function renderCalculator(calculator, site, { navHtml, webmasterHtml, pos
       <header class="masthead">
         <a class="wordmark" href="/">DECLARIX</a>
         <div class="masthead-cell"><span>WORKPAPER</span><strong>FREE · PRIVATE</strong></div>
-        <a class="masthead-cta" href="/?src=tool_customs_declaration_cost_calculator#book">BOOK THE NUMBERS CALL</a>
+        <a class="masthead-cta" href="/?src=tool_customs_declaration_cost_calculator#book">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
       </header>
       <nav class="route-nav" aria-label="Primary">${navHtml}</nav>
       <div class="breadcrumbs"><a href="/">HOME</a> → FREE TOOLS → DECLARATION COST CALCULATOR</div>

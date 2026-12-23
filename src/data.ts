@@ -221,7 +221,7 @@ export const questions = [
   },
   {
     q: 'We outsource customs today.',
-    a: 'Declarix changes the maths of bringing declarations in-house: one experienced clerk can review far more jobs when the entry is already built. Bring the outsourced cost and expected volume to the numbers call and compare it properly.',
+    a: 'Declarix changes the maths of bringing declarations in-house: one experienced clerk can review far more jobs when the entry is already built. Bring the outsourced cost and expected volume to the 15-minute live pack and margin call and compare it properly.',
   },
 ]
 

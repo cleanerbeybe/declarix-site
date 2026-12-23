@@ -328,7 +328,7 @@ export function renderReport(report, site, options) {
       <header class="masthead">
         <a class="wordmark" href="/">DECLARIX</a>
         <div class="masthead-cell"><span>RESEARCH SNAPSHOT</span><strong>${report.snapshotOn}</strong></div>
-        <a class="masthead-cta" data-report-booking="masthead" href="${bookingHref(report, 'masthead')}">BOOK THE NUMBERS CALL</a>
+        <a class="masthead-cta" data-report-booking="masthead" href="${bookingHref(report, 'masthead')}">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
       </header>
       <nav class="route-nav" aria-label="Primary">${options.navHtml}</nav>
       <div class="breadcrumbs"><a href="/">HOME</a> → RESEARCH → UK CUSTOMS OPERATIONS SIGNALS</div>

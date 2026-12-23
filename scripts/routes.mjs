@@ -216,7 +216,7 @@ export const routes = [
         paragraphs: ['Enter your volume and clerk time in the public calculator. It shows the hours you can release, the extra declarations those hours support and the package that fits.'],
       },
     ],
-    cta: { title: 'Put your own numbers to work.', copy: 'Run the capacity calculator, then book a call to agree the first workflow and pilot success criteria.', label: 'BOOK THE NUMBERS CALL' },
+    cta: { title: 'Put your own numbers to work.', copy: 'Run the capacity calculator, then book a call to agree the first workflow and pilot success criteria.', label: 'BOOK A 15-MIN LIVE PACK & MARGIN CALL' },
   },
   {
     path: '/pricing-policy/',
@@ -345,7 +345,7 @@ export const routes = [
           'Properly anonymise one real job.',
           'Include the document mess that creates real work, not a perfect demo bundle.',
           'Include the scans, spreadsheets, long line tables and conflicts that create the manual work.',
-          'Use the system and declaration workflow mapped on the numbers call.',
+          'Use the system and declaration workflow mapped on the 15-minute live pack and margin call.',
         ],
       },
       {

@@ -509,7 +509,7 @@ function masthead(site, navHtml, bookingHref) {
   return `<header class="masthead">
     <a class="wordmark" href="/">DECLARIX</a>
     <div class="masthead-cell"><span>RADAR EDITION</span><strong>17 JUL 2026</strong></div>
-    <a class="masthead-cta" data-radar-booking="masthead" href="${bookingHref}">BOOK THE NUMBERS CALL</a>
+    <a class="masthead-cta" data-radar-booking="masthead" href="${bookingHref}">BOOK A 15-MIN LIVE PACK &amp; MARGIN CALL</a>
   </header>
   <nav class="route-nav" aria-label="Primary">${navHtml}</nav>`
 }
