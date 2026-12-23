@@ -1,9 +1,9 @@
 {
   "manifest_version": "3.2.0",
-  "status": "draft_pending_owner_approval",
-  "authority": "DRAFT - not approved. Replaces 3.1.0 only after Ihusan says yes to one call name \"15-Min Live Pack & Margin Call\". On his yes: set status to \"approved\" and authority/effective_on/source to his words and date.",
-  "effective_on": null,
-  "source": "Derived from 3.1.0; only the call name changes (20-minute numbers call -> 15-Min Live Pack & Margin Call).",
+  "status": "approved",
+  "authority": "Direct owner approval",
+  "effective_on": "2026-12-23",
+  "source": "Derived from 3.1.0; only the call name changes (20-minute numbers call -> 15-Min Live Pack & Margin Call). Owner approval 23 December 2026 in the build lead chat. Asked: \"New website: shall I publish it with “15-Min Live Pack & Margin Call” as the only call name? I recommend yes.\" Ihusan: \"For number 2, yes.\" Version pe217/one-name-15min-sitewide (a36d88d) plus routes.mjs live pack and margin call line.",
   "approved_public_facts": [
     "Up to 3× more declarations per clerk",
     "No new headcount",

@@ -603,7 +603,7 @@ export const routes = [
         label: '06 · DECLARIX FIT',
         title: 'Use the call to locate the bottleneck.',
         paragraphs: [
-          'Bring one week’s approximate volume, current minutes per declaration, loaded clerk cost and the customs system the team runs. The numbers call estimates ROI, maps the integration route and chooses the first workflow most likely to pay for itself.',
+          'Bring one week’s approximate volume, current minutes per declaration, loaded clerk cost and the customs system the team runs. The live pack and margin call estimates ROI, maps the integration route and chooses the first workflow most likely to pay for itself.',
         ],
       },
     ],
