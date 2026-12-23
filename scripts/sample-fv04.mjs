@@ -108,7 +108,7 @@ export function renderSampleFv04(site, { navHtml, webmasterHtml }) {
       .thread-open span{font:600 12px ui-monospace,monospace;opacity:.85}
       .thread-open:hover,.thread-open:focus-visible{background:#d99a1b;border-color:#d99a1b;color:#16313d}
       table.fields{border-collapse:collapse;width:100%;font-size:14px}
-      table.fields th,table.fields td{border:1px solid #c9d3d8;padding:8px 10px;text-align:left;vertical-align:top}
+      table.fields th,table.fields td{border:1px solid #c9d3d8;padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word}
       table.fields thead th{background:#eef2f4;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
       table.fields tr[data-row]{cursor:pointer}
       table.fields tr[data-row]:hover{background:#f6f8f9}

@@ -689,6 +689,22 @@
   }
 }
 
+@media (min-width: 761px) and (max-width: 1100px) {
+  .report-hero-number strong {
+    font-size: clamp(80px, 12.5vw, 180px);
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1100px) {
+  .report-lede {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+
+  .report-lede .section-label {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 520px) {
   .report-hero {
     min-height: 0;
