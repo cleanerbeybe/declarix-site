@@ -187,6 +187,7 @@ function checkerScript(checker, apiOrigin, posthogKey, posthogHost) {
       const button = document.getElementById('eori-submit');
       const result = document.getElementById('eori-result');
       const status = document.getElementById('eori-status');
+      const wait = document.getElementById('eori-wait');
       const stateLabel = document.getElementById('eori-state-label');
       const heading = document.getElementById('eori-result-heading');
       const copy = document.getElementById('eori-result-copy');
@@ -301,7 +302,11 @@ function checkerScript(checker, apiOrigin, posthogKey, posthogHost) {
         status.textContent = 'Checking one GB EORI number with HMRC.';
         track('eori_check_started', { checker_scope: 'single_gb' });
         const controller = new AbortController();
-        const requestTimeout = window.setTimeout(() => controller.abort(), 12000);
+        const requestTimeout = window.setTimeout(() => controller.abort(), 60000);
+        const waitNotice = window.setTimeout(() => {
+          wait.hidden = false;
+          status.textContent = wait.textContent;
+        }, 5000);
         try {
           const response = await fetch(config.apiUrl, {
             method: 'POST',
@@ -370,6 +375,8 @@ function checkerScript(checker, apiOrigin, posthogKey, posthogHost) {
           unavailable('network_or_contract', 'The current registry answer could not be loaded. Check your connection and try again.');
         } finally {
           window.clearTimeout(requestTimeout);
+          window.clearTimeout(waitNotice);
+          wait.hidden = true;
           button.disabled = false;
           button.textContent = 'CHECK WITH HMRC';
         }
@@ -455,6 +462,7 @@ export function renderEoriChecker(checker, site, { apiOrigin, navHtml, webmaster
               <input id="eori-number" name="eori" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="GB123456789012" required />
               <button class="button" id="eori-submit" type="submit">CHECK WITH HMRC</button>
             </div>
+            <p class="eori-wait" id="eori-wait" aria-hidden="true" hidden>Still checking. The first check can take up to a minute.</p>
             <p>Used only for this check. Never added to the page URL or analytics.</p>
           </form>
         </section>

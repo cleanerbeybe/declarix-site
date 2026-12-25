@@ -329,6 +329,8 @@ for (const route of expected) {
       "cache: 'no-store'",
       'new AbortController()',
       "payload.registry.provider !== 'HMRC Check an EORI Number API'",
+      'controller.abort(), 60000)',
+      'Still checking. The first check can take up to a minute.',
       'eori_check_started',
       'eori_check_completed',
       'eori_check_unavailable',

@@ -594,3 +594,9 @@
     color: var(--ink) !important;
   }
 }
+
+#eori-form > .eori-wait {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
