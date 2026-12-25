@@ -370,13 +370,13 @@ function checkerScript(checker, apiOrigin, posthogKey, posthogHost) {
           } else {
             unavailable('registry_unavailable', payload.registry.message || 'The number reached the checker, but HMRC did not return a registry result. Try again.', payload);
           }
-          status.textContent = heading.textContent;
         } catch {
           unavailable('network_or_contract', 'The current registry answer could not be loaded. Check your connection and try again.');
         } finally {
           window.clearTimeout(requestTimeout);
           window.clearTimeout(waitNotice);
           wait.hidden = true;
+          status.textContent = heading.textContent;
           button.disabled = false;
           button.textContent = 'CHECK WITH HMRC';
         }
